@@ -64,7 +64,7 @@ add_sketches(animations)
 if not any(animations):
     raise SystemExit('未找到编号成图')
 # Keep the commissioned canvas scale consistent, including room for the bubbles.
-scale = 352/1181
+scale = 376/1181
 images, slides, delays = [], [], []
 clips = {1: 'idle.gif', 2: 'loading.gif', 3: 'error.gif', 5: 'review.gif', 6: 'right.gif', 7: 'left.gif', 9: 'wave.gif'}
 for n, sequence in enumerate(animations, 1):
