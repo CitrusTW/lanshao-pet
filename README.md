@@ -10,6 +10,14 @@ ChatGPT Work 宠物的原画预览版。双击 [index.html](index.html) 可离�
 
 ![岚少的动作原画轮播](poses.gif)
 
+## 任务成功
+
+在任一动作播放时点「任务成功」，当前帧会旋转缩入中心，随后 10 号图旋转展开，约 0.72 秒后停在成功画面。点「返回原动作」或选择其他动作即可继续。暂停状态下直接显示成功图。
+
+![工作中和审阅切换到成功](success.gif)
+
+本地预览也可通过页面内的 `window.dispatchEvent(new Event('task-success'))` 触发。ChatGPT v2 的九个动画状态中没有独立的成功槽位，当前预览没有接入 ChatGPT 任务完成事件。重新生成时需在仓库上一级保留 `10.成功.JPG`，预览仅等比缩放并居中，保留全图和署名。
+
 ## 约稿进度
 
 | 编号 | 原画 | 用途 | 进度 |
@@ -21,6 +29,7 @@ ChatGPT Work 宠物的原画预览版。双击 [index.html](index.html) 可离�
 | 5 | 审阅 | review | 已收 |
 | 6、7 | 跑步 A、B | running-right / running-left | 待收 |
 | 8、9 | 打招呼 A、B | waving | 已收 A，待收 B |
+| 10 | 成功 | 本地成功转场 | 已收 |
 
 ## 更新预览
 

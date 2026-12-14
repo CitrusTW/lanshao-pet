@@ -2,6 +2,7 @@
 import base64
 import io
 import json
+import math
 from pathlib import Path
 import subprocess
 import tempfile
@@ -75,7 +76,48 @@ for n, sequence in enumerate(animations, 1):
                      duration=delays[-len(encoded):], loop=0)
     images.append(encoded or None)
 
+# The extra success scene is local to the viewer, outside the nine atlas states.
+photo = Image.open(repo.parent / '10.成功.JPG').convert('RGBA')
+photo.thumbnail((368, 392), Image.Resampling.LANCZOS)
+success = Image.new('RGBA', (384, 416))
+success.alpha_composite(photo, ((384-photo.width)//2, (416-photo.height)//2))
+data = io.BytesIO()
+success.save(data, format='PNG')
+success_src = 'data:image/png;base64,' + base64.b64encode(data.getvalue()).decode()
+
+# A rigid spiral keeps the face intact. Share the trajectory with the offline viewer.
+spiral = []
+for k in range(-12, 13):
+    u = 1 - abs(k)/12
+    angle = 360*u**1.55 * (1 if k < 0 else -1)
+    radius = 27*math.sin(math.pi*u)
+    spiral.append([round(radius*math.cos(math.radians(angle))),
+                   round(radius*math.sin(math.radians(angle))),
+                   round(angle, 2), round(1-u, 4)])
+
+demo, durations = [], []
+for idx in (3, 4):
+    if not animations[idx]:
+        continue
+    for scene, delay in render(animations[idx]):
+        slide = Image.new('RGB', success.size, '#eef4ff')
+        slide.paste(scene, mask=scene.getchannel('A'))
+        demo.append(slide)
+        durations.append(delay)
+    for j, (dx, dy, angle, factor) in enumerate(spiral[1:], 1):
+        source = scene if j < 12 else success
+        slide = Image.new('RGB', success.size, '#eef4ff')
+        if factor:
+            scaled = source.resize(tuple(round(d*factor) for d in source.size), Image.Resampling.LANCZOS)
+            sprite = scaled.rotate(-angle, Image.Resampling.BICUBIC, expand=True)
+            slide.paste(sprite, (192+dx-sprite.width//2, 208+dy-sprite.height//2), sprite.getchannel('A'))
+        demo.append(slide)
+        durations.append(30 if j < 24 else 1500)
+if demo:
+    demo[0].save(repo / 'success.gif', save_all=True, append_images=demo[1:], duration=durations, loop=0)
+
 html = (repo / 'template.html').read_text(encoding='utf8')
+html = html.replace('/*SUCCESS*/', json.dumps(success_src)).replace('/*SPIRAL*/', json.dumps(spiral))
 html = html.replace('/*POSES*/', json.dumps(list(zip(names, images)), ensure_ascii=False))
 (repo / 'index.html').write_text(html, encoding='utf8')
 slides[0].save(repo / 'poses.gif', save_all=True, append_images=slides[1:], duration=delays, loop=0)
