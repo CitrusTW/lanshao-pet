@@ -57,6 +57,6 @@ def add_sketches(animations):
     run = pair(6, animations)
     wave = pair(8, animations)
     draft = not (animations[5] and animations[6])
-    animations[5] = [(flutter(p, j) if draft else p, 120) for j,p in enumerate([run[0], run[0], run[1], run[1]]*2)]
+    animations[5] = [(flutter(p, j) if draft else p, 120) for j,p in enumerate([run[0]]*4 + [run[1]]*4)]
     animations[6] = [(ImageOps.mirror(p), delay) for p, delay in animations[5]]
     animations[8] = [(p, 180) for p in wave for _ in range(2)]

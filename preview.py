@@ -84,7 +84,8 @@ for n, sequence in enumerate(animations, 1):
     images.append(encoded or None)
 
 # The jumping slot is a transition, not a vertical movement.
-photo = Image.open(repo.parent / '10.成功.JPG').convert('RGBA')
+photo_path, = repo.parent.glob('10.*.[jJ][pP][gG]')
+photo = Image.open(photo_path).convert('RGBA')
 photo.thumbnail((368, 392), Image.Resampling.LANCZOS)
 target = Image.new('RGBA', (384, 416))
 target.alpha_composite(photo, ((384-photo.width)//2, (416-photo.height)//2))
