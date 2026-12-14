@@ -1,6 +1,12 @@
 # 岚少和小鸟
 
-ChatGPT Work 宠物的原画预览版。双击 [index.html](index.html) 可离线查看，点击缩略图或按左右键切换。选择「实际尺寸」可在 192 × 208 的格子里查看角色和小鸟。下图按编号轮播，不代表最终动画节奏。
+ChatGPT Work 宠物的原画预览版。双击 [index.html](index.html) 可离线查看，点击缩略图或按左右键切换。选择「实际尺寸」可在 192 × 208 的格子里查看角色和小鸟。选中动作后会单独循环，可暂停、继续或切换到自动轮播。
+
+| [待机](idle.gif) | [等待](loading.gif) | [出错](error.gif) |
+| --- | --- | --- |
+| ![睡眠气泡](idle.gif) | ![省略号循环](loading.gif) | ![蓝鸟受惊](error.gif) |
+
+人物保持原位。三个 Z 逐个出现，LOADING 下方的六个点循环增加，出错时叹号依次弹出。工作中使用屏幕旁的短线，审阅和打招呼由蓝鸟轻跳。挥手 B 到稿前，手臂暂时保持原姿势。
 
 ![岚少的动作原画轮播](poses.gif)
 
@@ -18,9 +24,9 @@ ChatGPT Work 宠物的原画预览版。双击 [index.html](index.html) 可离�
 
 ## 更新预览
 
-把编号成图放到仓库的上一级目录，例如 `6.跑步A.png`。同一编号优先读取透明 PNG，只有 PSD 时使用 macOS 的 sips 导出。请保留透明背景。查看已生成的预览无需安装依赖。
+把编号成图放到仓库的上一级目录，例如 `6.跑步A.png`。同一编号优先读取透明 PNG，只有 PSD 时使用 macOS 的 sips 导出。请保留透明背景。1–4 号同时需要含装饰的 PSD 和无装饰的 PNG。motion.py 中的裁切坐标对应当前 1181 × 1181 的画布，换稿后需复核。查看已生成的预览无需安装依赖。
 
-使用装有 Pillow 的 Python 3 在仓库内运行 `python3 preview.py`，会重新生成 index.html 和 poses.gif。页面样式和交互请修改 template.html。原始分层文件、草稿和总览不随仓库分发。
+使用装有 Pillow 的 Python 3 在仓库内运行 `python3 preview.py`，会重新生成 index.html、poses.gif 和前三个动作的独立 GIF。页面样式和交互请修改 template.html。原始分层文件、草稿和总览不随仓库分发。
 
 ## 安装与分享计划
 

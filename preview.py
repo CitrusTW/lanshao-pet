@@ -1,4 +1,4 @@
-"""Build an offline pose viewer from numbered commissions in the parent folder."""
+"""Build a self-contained animation preview from the numbered commissions."""
 import base64
 import io
 import json
@@ -7,57 +7,76 @@ import subprocess
 import tempfile
 
 from PIL import Image
+from motion import frames
 
 repo = Path(__file__).resolve().parent
 names = ['待机', '等待', '出错', '工作中', '审阅', '跑步 A', '跑步 B', '打招呼 A', '打招呼 B']
-poses = []
-for number, name in enumerate(names, 1):
-    files = list(repo.parent.glob(f'{number}.*'))
-    for ext in ['.png', '.psd']:
-        matches = [f for f in files if f.suffix.lower() == ext]
-        if matches:
-            break
-    if not matches:
-        poses.append(None)
-        continue
-    if len(matches) > 1:
-        raise ValueError(f'请只保留一张 {number} 号 {ext} 成图，避免选错版本')
+
+
+def read(n, ext):
+    files = [f for f in repo.parent.glob(f'{n}.*') if f.suffix.lower() == ext]
+    if not files:
+        return None
+    if len(files) > 1:
+        raise ValueError(f'请只保留一张 {n} 号 {ext} 成图，避免选错版本')
     with tempfile.TemporaryDirectory() as temp:
-        source = matches[0]
+        source = files[0]
         if ext == '.psd':
-            # macOS handles the white matte of the PSD composite.
             dest = Path(temp) / 'pose.png'
             subprocess.run(['sips', '-s', 'format', 'png', source, '--out', dest], check=True)
             source = dest
         with Image.open(source) as original:
             art = original.convert('RGBA')
         if not art.getbbox() or art.getchannel('A').getextrema()[0] != 0:
-            raise ValueError(f'{number} 号需要透明背景且有内容')
-        poses.append(art.crop(art.getbbox()))
+            raise ValueError(f'{n} 号需要透明背景且有内容')
+        return art
 
-available = [p for p in poses if p]
-if not available:
+
+def render(sequence):
+    # All frames of a pose use one crop so the character stays still.
+    bounds = [im.getbbox() for im, _ in sequence]
+    left, top, right, bottom = [op(values) for op, values in zip([min,min,max,max], zip(*bounds))]
+    size = round((right-left)*scale), round((bottom-top)*scale)
+    for im, delay in sequence:
+        frame = Image.new('RGBA', (384, 416))
+        sprite = im.crop((left, top, right, bottom)).resize(size, Image.Resampling.LANCZOS)
+        frame.alpha_composite(sprite, ((384-size[0])//2, 392-size[1]))
+        x, y, r, b = frame.getbbox()
+        assert 0 < x < r < 384 and 0 < y < b < 416
+        yield frame, delay
+
+
+animations = []
+for n in range(1, 10):
+    png = read(n, '.png')
+    psd = read(n, '.psd') if n <= 4 or not png else None
+    if n <= 4 and png and not psd:
+        raise ValueError(f'{n} 号需要含装饰图层的 PSD')
+    animations.append(list(frames(n, png or psd, psd)) if png or psd else [])
+if not any(animations):
     raise SystemExit('未找到编号成图')
-scale = min(176 / max(p.width for p in available), 184 / max(p.height for p in available))
-images, slides = [], []
-for pose in poses:
-    if not pose:
-        images.append(None)
-        continue
-    frame = Image.new('RGBA', (384, 416))
-    sprite = pose.resize(tuple(round(x * scale * 2) for x in pose.size), Image.Resampling.LANCZOS)
-    frame.alpha_composite(sprite, ((384 - sprite.width) // 2, 392 - sprite.height))
-    x, y, right, bottom = frame.getbbox()
-    assert 0 < x < right < 384 and 0 < y < bottom < 416
-    data = io.BytesIO()
-    frame.save(data, format='PNG')
-    images.append('data:image/png;base64,' + base64.b64encode(data.getvalue()).decode())
-    slide = Image.new('RGB', frame.size, '#f7f9ff')
-    slide.paste(frame, mask=frame.getchannel('A'))
-    slides.append(slide)
+# Keep the commissioned canvas scale consistent, including room for the bubbles.
+scale = 352/1181
+images, slides, delays = [], [], []
+for sequence in animations:
+    encoded = []
+    for frame, delay in render(sequence) if sequence else []:
+        data = io.BytesIO()
+        frame.save(data, format='PNG')
+        encoded.append(['data:image/png;base64,' + base64.b64encode(data.getvalue()).decode(), delay])
+        slide = Image.new('RGB', frame.size, '#f7f9ff')
+        slide.paste(frame, mask=frame.getchannel('A'))
+        slides.append(slide)
+        delays.append(delay)
+    if encoded and len(images)<3:
+        filename = ['idle.gif', 'loading.gif', 'error.gif'][len(images)]
+        clip = slides[-len(encoded):]
+        clip[0].save(repo / filename, save_all=True, append_images=clip[1:],
+                     duration=delays[-len(encoded):], loop=0)
+    images.append(encoded or None)
 
 html = (repo / 'template.html').read_text(encoding='utf8')
 html = html.replace('/*POSES*/', json.dumps(list(zip(names, images)), ensure_ascii=False))
 (repo / 'index.html').write_text(html, encoding='utf8')
-slides[0].save(repo / 'poses.gif', save_all=True, append_images=slides[1:], duration=1200, loop=0)
-print(f'已载入 {len(slides)}/9 张，缺少', [n for n, p in enumerate(poses, 1) if not p])
+slides[0].save(repo / 'poses.gif', save_all=True, append_images=slides[1:], duration=delays, loop=0)
+print('各动作帧数', list(map(len, animations)))

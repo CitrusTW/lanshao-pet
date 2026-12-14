@@ -39,28 +39,41 @@ footer{margin-top:18px;color:#596779;font-size:14px}
 </article>
 <div id="grid"></div>
 </section>
-<footer>用 ← → 切换原画 · 轮播仅展示姿势，非最终动画<button id="play">自动轮播</button></footer>
+<footer>用 ← → 切换动作 · 默认单个循环<button id="pause">暂停动画</button><button id="play">自动轮播</button></footer>
 </main>
 <script>
 const poses = /*POSES*/;
 const get = id => document.getElementById(id);
 const ready = poses.map(([,src],i)=>src ? i : -1).filter(i=>i>=0);
 get('count').textContent = '成图 '+ready.length+' / 9';
-let current, timer;
+let current, timer, frameIndex, auto=false, paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function playFrame(k){
+  frameIndex=k;
+  clearTimeout(timer);
+  const seq=poses[current][1];
+  const [src,delay]=seq[k];
+  get('hero').src=src;
+  get('pause').textContent=paused?'播放动画':'暂停动画';
+  if(paused)return;
+  timer=setTimeout(()=>{
+    if(auto && k===seq.length-1)step(1);
+    else playFrame((k+1)%seq.length);
+  },delay);
+}
 function show(i){
   current=i;
-  const [name,src]=poses[i];
-  get('hero').src=src;
+  const name=poses[i][0];
+  playFrame(0);
   get('hero').alt=name;
   get('label').textContent=(i+1)+' · '+name;
   Array.from(get('grid').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
 }
 function step(d){show(ready[(ready.indexOf(current)+d+ready.length)%ready.length])}
-function stop(){clearInterval(timer);timer=null;get('play').textContent='自动轮播'}
+function stop(){auto=false;get('play').textContent='自动轮播'}
 poses.forEach(([name,src],i)=>{
   const b=document.createElement('button');
   const icon=document.createElement(src?'img':'span');
-  if(src){icon.src=src;icon.alt='';b.onclick=()=>{stop();show(i)}}
+  if(src){icon.src=src[Math.floor(src.length*0.7)][0];icon.alt='';b.onclick=()=>{stop();show(i)}}
   else{icon.textContent='待交稿';b.disabled=true}
   b.append(icon,(i+1)+' · '+name);
   get('grid').append(b);
@@ -68,10 +81,19 @@ poses.forEach(([name,src],i)=>{
 for(const [id,cls] of [['dark','dark'],['size','small']]){
   get(id).onclick=()=>get(id).setAttribute('aria-pressed',get('stage').classList.toggle(cls));
 }
+get('pause').onclick=()=>{
+  paused=!paused;
+  if(paused){
+    clearTimeout(timer);
+    get('pause').textContent='播放动画';
+  }else playFrame(frameIndex);
+};
 get('play').onclick=()=>{
-  if(timer)return stop();
-  get('play').textContent='暂停轮播';
-  timer=setInterval(()=>step(1),1200);
+  if(auto)return stop();
+  auto=true;
+  paused=false;
+  get('play').textContent='单个循环';
+  playFrame(0);
 };
 document.onkeydown=e=>{
   if(['ArrowLeft','ArrowRight'].includes(e.key)){stop();step(e.key==='ArrowLeft'?-1:1)}
