@@ -86,7 +86,7 @@ def frames(n, art, psd):
                     z.paste(cloud.crop((0, 0, end, 225)), (0, 0))
                 frame.alpha_composite(z, (340, 110-[0, 0, 5, 11, 16, 20][i]))
         elif n == 2:
-            frame.alpha_composite(lettering, (607, 190))
+            frame.alpha_composite(lettering, (617, 190))
             end = [938, 981, 1020, 1059, 1098, 1140][i]
             frame.alpha_composite(psd.crop((900, 355, end, 395)), (900, 355))
             frame.alpha_composite(psd.crop((885, 635, 1070, 885)), (885, 635-[0, 11, 23, 28, 20, 7][i]))
