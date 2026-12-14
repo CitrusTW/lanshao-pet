@@ -45,6 +45,8 @@ footer{margin-top:18px;color:#596779;font-size:14px}
 </main>
 <script>
 const poses = /*POSES*/;
+const spiral = /*SPIRAL*/;
+const jumping=9;
 const get = id => document.getElementById(id);
 const ready = poses.map(([,src],i)=>src ? i : -1).filter(i=>i>=0);
 get('count').textContent = '成图 '+ready.length+' / '+poses.length;
@@ -52,6 +54,16 @@ let current, timer, frameIndex, auto=false, paused=matchMedia('(prefers-reduced-
 function playFrame(k){
   frameIndex=k;
   clearTimeout(timer);
+  if(current===jumping){
+    const hero=get('hero');
+    const [x,y,angle,scale]=spiral[k];
+    if(k>=12)hero.src=poses[jumping][1][0][0];
+    hero.style.transform='translate('+x*100/384+'%,'+y*100/416+'%) rotate('+angle+'deg) scale('+scale+')';
+    get('pause').textContent=paused?'播放动画':'暂停动画';
+    if(!paused && k<spiral.length-1)timer=setTimeout(()=>playFrame(k+1),30);
+    else if(!paused && auto)timer=setTimeout(()=>step(1),1500);
+    return;
+  }
   const seq=poses[current][1];
   const [src,delay]=seq[k];
   get('hero').src=src;
@@ -63,9 +75,11 @@ function playFrame(k){
   },delay);
 }
 function show(i){
+  if(i===jumping && current===jumping)return;
+  get('hero').style.transform='';
   current=i;
   const name=poses[i][0];
-  playFrame(0);
+  playFrame(i===jumping && paused ? spiral.length-1 : 0);
   get('hero').alt=name;
   get('label').textContent=(i+1)+' · '+name;
   Array.from(get('grid').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
@@ -95,8 +109,9 @@ get('play').onclick=()=>{
   auto=true;
   paused=false;
   get('play').textContent='单个循环';
-  playFrame(0);
+  if(current===jumping)step(1);else playFrame(0);
 };
+window.addEventListener('jumping',()=>show(jumping));
 document.onkeydown=e=>{
   if(['ArrowLeft','ArrowRight'].includes(e.key)){stop();step(e.key==='ArrowLeft'?-1:1)}
 };
