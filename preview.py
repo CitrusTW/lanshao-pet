@@ -58,7 +58,8 @@ if not any(animations):
 # Keep the commissioned canvas scale consistent, including room for the bubbles.
 scale = 352/1181
 images, slides, delays = [], [], []
-for sequence in animations:
+clips = {1: 'idle.gif', 2: 'loading.gif', 3: 'error.gif', 5: 'review.gif'}
+for n, sequence in enumerate(animations, 1):
     encoded = []
     for frame, delay in render(sequence) if sequence else []:
         data = io.BytesIO()
@@ -68,10 +69,9 @@ for sequence in animations:
         slide.paste(frame, mask=frame.getchannel('A'))
         slides.append(slide)
         delays.append(delay)
-    if encoded and len(images)<3:
-        filename = ['idle.gif', 'loading.gif', 'error.gif'][len(images)]
+    if encoded and n in clips:
         clip = slides[-len(encoded):]
-        clip[0].save(repo / filename, save_all=True, append_images=clip[1:],
+        clip[0].save(repo / clips[n], save_all=True, append_images=clip[1:],
                      duration=delays[-len(encoded):], loop=0)
     images.append(encoded or None)
 

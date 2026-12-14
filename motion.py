@@ -63,6 +63,8 @@ def frames(n, art, psd):
         lettering = handwritten_loading((1928, 95, 2385, 211), (535, 136))
         with Image.open(Path(__file__).with_name("waiting.png")) as sheet:
             dots = sheet.crop((70, 960, 1180, 1080)).resize((400, 43), Image.Resampling.LANCZOS)
+    if n == 5:
+        with Image.open(Path(__file__).with_name("waiting.png")) as sheet:
             bubble = sheet.crop((130, 225, 1120, 860))
     if n == 3:
         bangs = []
@@ -92,11 +94,6 @@ def frames(n, art, psd):
             frame.alpha_composite(lettering, (617, 190))
             end = [57, 128, 200, 269, 341, 400][i]
             frame.alpha_composite(dots.crop((0, 0, end, 43)), (737, 345))
-            if i >= 2:
-                width = [225, 296, 282, 282][i-2]
-                size = (width, round(width*bubble.height/bubble.width))
-                frame.alpha_composite(bubble.resize(size, Image.Resampling.LANCZOS),
-                                      (995-width//2, 600-size[1]))
             frame.alpha_composite(psd.crop((885, 635, 1070, 885)), (885, 635-[0, 11, 23, 28, 20, 7][i]))
         elif n == 3:
             for region in marks:
@@ -106,4 +103,10 @@ def frames(n, art, psd):
         elif n == 4:
             start = [510, 440, 365, 275, 365, 440][i]
             frame.alpha_composite(psd.crop((175, start, 300, 515)), (175, start))
+        elif n == 5:
+            if i >= 2:
+                width = [225, 296, 282, 282][i-2]
+                size = (width, round(width*bubble.height/bubble.width))
+                frame.alpha_composite(bubble.resize(size, Image.Resampling.LANCZOS),
+                                      (928-width//2, 420-size[1]))
         yield frame, delay
