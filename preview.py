@@ -9,9 +9,10 @@ import tempfile
 
 from PIL import Image
 from motion import frames
+from draft import add_sketches
 
 repo = Path(__file__).resolve().parent
-names = ['待机', '等待', '出错', '工作中', '审阅', '跑步 A', '跑步 B', '打招呼 A', '打招呼 B', '漩涡转场']
+names = ['待机', '等待', '出错', '工作中', '审阅', '向右跑', '向左跑', '招呼原画', '挥手', '漩涡转场']
 
 
 def read(n, ext):
@@ -54,12 +55,18 @@ for n in range(1, 10):
     if n <= 4 and png and not psd:
         raise ValueError(f'{n} 号需要含装饰图层的 PSD')
     animations.append(list(frames(n, png or psd, psd)) if png or psd else [])
+for a, b in [(6,7), (8,9)]:
+    if not (animations[a-1] and animations[b-1]):
+        names[b-1] += '·草稿'
+        if a == 6:
+            names[a-1] += '·草稿'
+add_sketches(animations)
 if not any(animations):
     raise SystemExit('未找到编号成图')
 # Keep the commissioned canvas scale consistent, including room for the bubbles.
 scale = 352/1181
 images, slides, delays = [], [], []
-clips = {1: 'idle.gif', 2: 'loading.gif', 3: 'error.gif', 5: 'review.gif'}
+clips = {1: 'idle.gif', 2: 'loading.gif', 3: 'error.gif', 5: 'review.gif', 6: 'right.gif', 7: 'left.gif', 9: 'wave.gif'}
 for n, sequence in enumerate(animations, 1):
     encoded = []
     for frame, delay in render(sequence) if sequence else []:

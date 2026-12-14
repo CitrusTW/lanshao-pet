@@ -49,7 +49,7 @@ const spiral = /*SPIRAL*/;
 const jumping=9;
 const get = id => document.getElementById(id);
 const ready = poses.map(([,src],i)=>src ? i : -1).filter(i=>i>=0);
-get('count').textContent = '成图 '+ready.length+' / '+poses.length;
+get('count').textContent = '可预览 '+ready.length+' / '+poses.length;
 let current, timer, frameIndex, auto=false, paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function playFrame(k){
   frameIndex=k;
