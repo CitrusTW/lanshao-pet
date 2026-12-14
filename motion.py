@@ -3,16 +3,16 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
 
-def handwritten_loading():
+def handwritten_loading(box, size):
     # The final PSD uses block lettering. Only the sketch contains the handwritten ink.
     with Image.open(Path(__file__).resolve().parent.parent / '整体草稿.jpeg') as sketch:
         if sketch.size != (3720, 3508):
             raise ValueError('整体草稿尺寸已变，请复核手写 LOADING 的位置')
-        ink = sketch.crop((1928, 95, 2385, 211)).convert('RGBA')
+        ink = sketch.crop(box).convert('RGBA')
     # Remove the white paper and JPEG fringe, retaining the original blue strokes.
     alpha = ink.getchannel('R').point(lambda r: max(0, min(255, (244-r)*255//223)))
     ink.putalpha(alpha)
-    return ink.resize((535, 136), Image.Resampling.LANCZOS)
+    return ink.resize(size, Image.Resampling.LANCZOS)
 
 
 def component(art, box, point):
@@ -60,7 +60,8 @@ def frames(n, art, psd):
             ink = cloud.crop(area).getchannel('B').point(lambda b: 255 if b >= 175 else 0)
             empty.paste(fill, area, ink)
     if n == 2:
-        lettering = handwritten_loading()
+        lettering = handwritten_loading((1928, 95, 2385, 211), (535, 136))
+        dots = handwritten_loading((2030, 294, 2378, 340), (407, 54))
     if n == 3:
         bangs = []
         for x, y, dot in [(180, 290, (245, 370)), (275, 240, (310, 330)), (385, 250, (375, 330))]:
@@ -87,8 +88,8 @@ def frames(n, art, psd):
                 frame.alpha_composite(z, (340, 110-[0, 0, 5, 11, 16, 20][i]))
         elif n == 2:
             frame.alpha_composite(lettering, (617, 190))
-            end = [938, 981, 1020, 1059, 1098, 1140][i]
-            frame.alpha_composite(psd.crop((900, 355, end, 395)), (900, 355))
+            end = [57, 123, 202, 288, 355, 407][i]
+            frame.alpha_composite(dots.crop((0, 0, end, 54)), (731, 345))
             frame.alpha_composite(psd.crop((885, 635, 1070, 885)), (885, 635-[0, 11, 23, 28, 20, 7][i]))
         elif n == 3:
             for region in marks:
