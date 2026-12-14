@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>岚少和小鸟 · 动作预览</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ef;color:#233857;font:16px/1.5 system-ui,sans-serif}
+main{width:min(960px,94%);margin:5vh auto}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1{font-size:clamp(24px,4vw,36px);margin:0}
+header{margin-bottom:20px}
+section{display:grid;grid-template-columns:1.12fr 1fr;gap:20px}
+article,button{background:white;border:1px solid #dcdfe3;border-radius:18px;color:inherit}
+button{padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+button:hover:not(:disabled),button[aria-pressed=true]{background:#e3edff;border-color:#5275ab}
+button:disabled{background:transparent;cursor:default;border-style:dashed;color:#646b79}
+#stage{display:grid;place-items:center;min-height:420px;border-radius:17px 17px 0 0;background:#eef4ff}
+#stage.dark{background:#202937}
+#hero{width:min(384px,100%)}
+#stage.small #hero{width:192px}
+nav{padding:16px;border-top:1px solid #dcdfe3}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#grid button{padding:6px 2px 12px;display:grid;justify-items:center;align-content:center}
+#grid img,#grid span{display:grid;place-items:center;width:min(108px,26vw);aspect-ratio:192/208}
+footer{margin-top:18px;color:#596779;font-size:14px}
+#play{background:#273f65;color:white;border:none;padding:10px 22px}
+@media(max-width:760px){section{grid-template-columns:1fr}#stage{min-height:250px}#hero{width:240px}main{margin:18px auto}nav{padding:10px}}
+</style>
+<main>
+<header><h1>岚少和小鸟</h1><strong id="count"></strong></header>
+<section>
+<article>
+<div id="stage"><img id="hero" alt=""></div>
+<nav><strong id="label"></strong><div>
+<button id="size" aria-pressed="false">实际尺寸</button>
+<button id="dark" aria-pressed="false">深色背景</button>
+</div></nav>
+</article>
+<div id="grid"></div>
+</section>
+<footer>用 ← → 切换原画 · 轮播仅展示姿势，非最终动画<button id="play">自动轮播</button></footer>
+</main>
+<script>
+const poses = /*POSES*/;
+const get = id => document.getElementById(id);
+const ready = poses.map(([,src],i)=>src ? i : -1).filter(i=>i>=0);
+get('count').textContent = '成图 '+ready.length+' / 9';
+let current, timer;
+function show(i){
+  current=i;
+  const [name,src]=poses[i];
+  get('hero').src=src;
+  get('hero').alt=name;
+  get('label').textContent=(i+1)+' · '+name;
+  Array.from(get('grid').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+}
+function step(d){show(ready[(ready.indexOf(current)+d+ready.length)%ready.length])}
+function stop(){clearInterval(timer);timer=null;get('play').textContent='自动轮播'}
+poses.forEach(([name,src],i)=>{
+  const b=document.createElement('button');
+  const icon=document.createElement(src?'img':'span');
+  if(src){icon.src=src;icon.alt='';b.onclick=()=>{stop();show(i)}}
+  else{icon.textContent='待交稿';b.disabled=true}
+  b.append(icon,(i+1)+' · '+name);
+  get('grid').append(b);
+});
+for(const [id,cls] of [['dark','dark'],['size','small']]){
+  get(id).onclick=()=>get(id).setAttribute('aria-pressed',get('stage').classList.toggle(cls));
+}
+get('play').onclick=()=>{
+  if(timer)return stop();
+  get('play').textContent='暂停轮播';
+  timer=setInterval(()=>step(1),1200);
+};
+document.onkeydown=e=>{
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){stop();step(e.key==='ArrowLeft'?-1:1)}
+};
+show(ready[0]);
+</script>
+</html>
