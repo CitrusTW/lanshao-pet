@@ -135,8 +135,12 @@ for slide, delay in transition(list(render(last))[-1][0]):
 # A fixed atlas row cannot access the previous state. Use idle for its entrance.
 idle = next(render(animations[0]))[0]
 row = Image.new('RGBA', (1536, 208))
-for col, j in enumerate((3, 7, 16, 20, 24)):
-    cell = spiral_frame(idle if j < 12 else target, j).resize((192, 208), Image.Resampling.LANCZOS)
+# Keep the full photo inside the cell and align its lower edge with idle.
+atlas_photo = Image.new('RGBA', target.size)
+photo.thumbnail((348, 380), Image.Resampling.LANCZOS)
+atlas_photo.alpha_composite(photo, ((384-photo.width)//2, 392-photo.height))
+for col, j in enumerate((2, 6, 17, 20, 24)):
+    cell = spiral_frame(idle if j < 12 else atlas_photo, j).resize((192, 208), Image.Resampling.LANCZOS)
     assert cell.getbbox()
     row.alpha_composite(cell, (192*col, 0))
 row.save(repo / 'jumping-row.png')
