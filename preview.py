@@ -8,21 +8,21 @@ import subprocess
 import tempfile
 
 from PIL import Image
-from motion import frames
-from draft import add_sketches
+from motion import frames, paired_poses
 
 repo = Path(__file__).resolve().parent
 names = ['待机', '等待', '出错', '工作中', '审阅', '向右跑', '向左跑', '招呼原画', '挥手', '漩涡转场']
 
 
 def read(n, ext):
-    files = [f for f in repo.parent.glob(f'{n}.*') if f.suffix.lower() == ext]
+    files = [f for f in repo.parent.glob(f'{n}*') if not f.name[len(str(n)):][:1].isdigit() and f.suffix.lower() == ext]
     if not files:
         return None
     if len(files) > 1:
         raise ValueError(f'请只保留一张 {n} 号 {ext} 成图，避免选错版本')
     with tempfile.TemporaryDirectory() as temp:
         source = files[0]
+        print('读取', source.name)
         if ext == '.psd':
             dest = Path(temp) / 'pose.png'
             subprocess.run(['sips', '-s', 'format', 'png', source, '--out', dest], check=True)
@@ -54,15 +54,10 @@ for n in range(1, 10):
     psd = read(n, '.psd') if n <= 4 or not png else None
     if n <= 4 and png and not psd:
         raise ValueError(f'{n} 号需要含装饰图层的 PSD')
-    animations.append(list(frames(n, png or psd, psd)) if png or psd else [])
-for a, b in [(6,7), (8,9)]:
-    if not (animations[a-1] and animations[b-1]):
-        names[b-1] += '·草稿'
-        if a == 6:
-            names[a-1] += '·草稿'
-add_sketches(animations)
-if not any(animations):
-    raise SystemExit('未找到编号成图')
+    if not (png or psd):
+        raise FileNotFoundError(f'缺少 {n} 号终稿')
+    animations.append(list(frames(n, png or psd, psd)))
+paired_poses(animations)
 # Keep the commissioned canvas scale consistent, including room for the bubbles.
 scale = 376/1181
 images, slides, delays = [], [], []

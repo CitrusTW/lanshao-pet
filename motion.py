@@ -1,6 +1,6 @@
 """Reassemble the artist's existing layers on their 1181 px source canvas."""
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 
 def handwritten_loading(box, size):
@@ -110,3 +110,33 @@ def frames(n, art, psd):
                 frame.alpha_composite(bubble.resize(size, Image.Resampling.LANCZOS),
                                       (928-width//2, 420-size[1]))
         yield frame, delay
+
+
+def paired_poses(animations):
+    # Keep the face aligned across both poses and move the two birds independently.
+    run = []
+    offsets = [-28, -10, 16, 30, 10, -18, -30, -12]
+    for n, dx, dy in [(6, 26, 11), (7, -26, -11)]:
+        pose = animations[n-1][0][0]
+        if pose.size != (1181, 1181):
+            raise ValueError(f'请重新核对 {n} 号终稿的小鸟位置')
+        body = pose.copy()
+        yellow = pose.crop((0, 0, 405, 360))
+        body.paste((0, 0, 0, 0), (0, 0, 405, 360))
+        mask = Image.new('L', pose.size)
+        ImageDraw.Draw(mask).polygon([(870, 430), (1180, 430), (1180, 800),
+                                     (790, 800), (790, 650), (870, 580)], fill=255)
+        blue = Image.new('RGBA', pose.size)
+        blue.paste(pose, mask=mask)
+        body.paste((0, 0, 0, 0), mask=mask)
+        for _ in range(4):
+            frame = Image.new('RGBA', pose.size)
+            frame.alpha_composite(body, (dx, dy))
+            lift = offsets[len(run)]
+            frame.alpha_composite(yellow, (0, lift))
+            frame.alpha_composite(blue, (0, -lift))
+            assert frame.getchannel('A').histogram() == pose.getchannel('A').histogram()
+            run.append((frame, 120))
+    animations[5] = run
+    animations[6] = [(ImageOps.mirror(p), delay) for p, delay in run]
+    animations[8] = [(animations[n-1][0][0], 180) for n in (8, 8, 9, 9)]
