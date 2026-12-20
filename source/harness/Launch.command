@@ -4,7 +4,6 @@ cd "${0:A:h}"
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 xcrun --find swift >/dev/null || { echo 'Install Xcode Command Line Tools first: xcode-select --install'; exit 1; }
 sheet="$PWD/spritesheet.png"
-[[ -f "$sheet" ]] || sheet="$PWD/../../pet/spritesheet.png"
 [[ -f "$sheet" ]] || { echo 'Missing spritesheet.png'; exit 1; }
 if [[ "${1:-}" == --preview ]]; then
   exec /usr/bin/swift "$PWD/Pet.swift" "$sheet" --preview

@@ -1,5 +1,4 @@
 import { spawn } from 'node:child_process'
-import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 export const name = 'lanshao'
@@ -51,7 +50,7 @@ export function connect(ctx, show) {
 
 export function apply(ctx) {
   if (process.platform !== 'darwin') return
-  const sheet = existsSync(here('spritesheet.png')) ? here('spritesheet.png') : here('../../pet/spritesheet.png')
+  const sheet = here('spritesheet.png')
   const proc = spawn('/usr/bin/swift', [here('Pet.swift'),sheet], {stdio:['pipe','ignore','inherit']})
   proc.on('error', err => console.warn('[Lanshao]',err.message))
   proc.stdin.on('error', () => {})

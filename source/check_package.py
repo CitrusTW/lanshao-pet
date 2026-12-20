@@ -18,6 +18,12 @@ def check(root):
     data = (base / "spritesheet.png").read_bytes()
     if hashlib.sha256(data).hexdigest() != manifest["sha256"]:
         raise ValueError("Sprite sheet SHA-256 mismatch")
+    rows = [line.split("|") for line in readme.splitlines() if line.startswith("| <img ")]
+    states = ["idle", "running-right", "running-left", "waving", "jumping", "failed", "waiting", "running", "review"]
+    if ([row[3].strip(" `") for row in rows] != states
+            or [int(row[4]) for row in rows] != manifest["frames_per_row"]
+            or "Sharingan" not in rows[3][2] or "Wave" not in rows[4][2]):
+        raise ValueError("README animation table disagrees with ChatGPT slot mapping")
     if base == root:
         return
     files = {"README.md", "pet/pet.json", "pet/spritesheet.png", "preview/index.html"}
@@ -26,12 +32,18 @@ def check(root):
         if not (root / name).is_file():
             raise FileNotFoundError(name)
     if (root / "source/harness").is_dir():
+        with ZipFile(root / "lanshao-deepseek.zip") as browser:
+            for name in ("README.md", "manifest.json", "pet.js"):
+                if browser.read(name) != (root / "source/deepseek" / name).read_bytes():
+                    raise ValueError(f"Stale Chrome file: {name}")
+            if browser.read("spritesheet.png") != (root / "source/harness/spritesheet.png").read_bytes():
+                raise ValueError("Stale Chrome sprite sheet")
         with ZipFile(root / "lanshao-harness-mac.zip") as launcher:
             for name in ("README.md", "Launch.command", "index.js", "Pet.swift", "package.json", "cordis.patch.yml"):
                 if launcher.read(name) != (root / "source/harness" / name).read_bytes():
                     raise ValueError(f"Stale Harness file: {name}")
-            if launcher.read("spritesheet.png") != data:
-                raise ValueError("Harness and ChatGPT sprites differ")
+            if launcher.read("spritesheet.png") != (root / "source/harness/spritesheet.png").read_bytes():
+                raise ValueError("Stale Harness sprite sheet")
     package = root / "lanshao-pet.zip"
     if package.exists() or (root / "source").is_dir():
         with ZipFile(package) as archive:
