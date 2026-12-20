@@ -10,7 +10,9 @@ Thank you, @安徒活, for the adorable artwork!
 >
 > **Ask GPT**　Follow the README’s GPT SOP to install and activate Lanshao (岚少). Reuse an identical copy if present.
 
-![写轮眼 · Sharingan](preview/jumping.gif)
+<p align="center">
+  <img src="preview/jumping.gif" width="324" alt="写轮眼 · Sharingan">
+</p>
 
 ## 动作一览 · Animations
 
