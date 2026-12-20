@@ -13,3 +13,6 @@
 !/pet/
 !/pet/pet.json
 !/pet/spritesheet.png
+
+!/preview/stills/
+!/preview/stills/*.png

@@ -18,17 +18,21 @@ Thank you, @安徒活, for the adorable artwork!
 
 Lanshao has **9 animations across 57 frames**. The table follows the sprite sheet, with one animation for each running direction.
 
-| 动作 · Animation | PET 状态 · State | 帧数 · Frames | 动画细节 · Details |
-| --- | --- | ---: | --- |
-| 待机 · Idle | `idle` | 6 | 三个 Z 依次冒出 · Three Zs appear one by one |
-| 向右跑 · Run right | `running-right` | 8 | 每四帧换一步，小鸟随步伐起伏 · Birds bob with each four-frame stride |
-| 向左跑 · Run left | `running-left` | 8 | 向右跑的镜像 · Mirrored rightward run |
-| 挥手 · Wave | `waving` | 4 | 两个挥手姿势各停两帧 · Two wave poses held for two frames each |
-| 写轮眼 · Glowing iris | `jumping` | 5 | 人物静止，红光中的虹膜纹样旋转 · The iris pattern spins in a red glow while Lanshao stays still |
-| 出错 · Error | `failed` | 8 | 蓝鸟受惊，叹号依次弹出 · Exclamation marks pop up beside the startled blue bird |
-| 等待 · Loading | `waiting` | 6 | 手写 LOADING 下方的圆点循环增加 · Dots build up beneath the handwritten LOADING label |
-| 工作中 · Working | `running` | 6 | 屏幕旁的短线闪动 · Lines flash beside the screen |
-| 审阅中 · Reviewing | `review` | 6 | 蓝鸟轻跳，O.o 气泡弹出 · The blue bird hops and an O.o bubble pops up |
+下表列出常见场景，实际动作由客户端决定。Thinking、Optimizing 或输出回复时仍可能显示待机。写轮眼沿用跳跃槽位，任务成功不一定触发。
+
+Triggers describe typical client states. Thinking, Optimizing and streaming replies may still show Idle. The iris uses the jump slot and is not guaranteed on task completion.
+
+| 预览 · Preview | 动作 · Animation | PET 状态 · State | 帧数 · Frames | 触发时机 · Trigger | 动画细节 · Details |
+| :---: | --- | --- | ---: | --- | --- |
+| <img src="preview/stills/idle.png" width="84" alt="待机 · Idle"> | 待机 · Idle | `idle` | 6 | 空闲或未切换到其他状态 · Idle or no other state selected | 三个 Z 依次冒出 · Three Zs appear one by one |
+| <img src="preview/stills/running-right.png" width="84" alt="向右跑 · Run right"> | 向右跑 · Run right | `running-right` | 8 | 宠物向右移动时 · Moving right | 每四帧换一步，小鸟随步伐起伏 · Birds bob with each four-frame stride |
+| <img src="preview/stills/running-left.png" width="84" alt="向左跑 · Run left"> | 向左跑 · Run left | `running-left` | 8 | 宠物向左移动时 · Moving left | 向右跑的镜像 · Mirrored rightward run |
+| <img src="preview/stills/waving.png" width="84" alt="挥手 · Wave"> | 挥手 · Wave | `waving` | 4 | 客户端发起问候时 · Greeting interaction | 两个挥手姿势各停两帧 · Two wave poses held for two frames each |
+| <img src="preview/stills/jumping.png" width="84" alt="写轮眼 · Glowing iris"> | 写轮眼 · Glowing iris | `jumping` | 5 | 客户端触发跳跃时 · Jump event | 人物静止，红光中的虹膜纹样旋转 · The iris pattern spins in a red glow while Lanshao stays still |
+| <img src="preview/stills/failed.png" width="84" alt="出错 · Error"> | 出错 · Error | `failed` | 8 | 任务被标记为失败时 · Task marked failed | 蓝鸟受惊，叹号依次弹出 · Exclamation marks pop up beside the startled blue bird |
+| <img src="preview/stills/waiting.png" width="84" alt="等待 · Loading"> | 等待 · Loading | `waiting` | 6 | 等待用户输入或批准时 · Awaiting input or approval | 手写 LOADING 下方的圆点循环增加 · Dots build up beneath the handwritten LOADING label |
+| <img src="preview/stills/running.png" width="84" alt="工作中 · Working"> | 工作中 · Working | `running` | 6 | 任务被标记为处理中时 · Task marked active | 屏幕旁的短线闪动 · Lines flash beside the screen |
+| <img src="preview/stills/review.png" width="84" alt="审阅中 · Reviewing"> | 审阅中 · Reviewing | `review` | 6 | 进入代码审阅状态时 · Code review active | 蓝鸟轻跳，O.o 气泡弹出 · The blue bird hops and an O.o bubble pops up |
 
 ## 手动安装 · Manual installation
 
@@ -96,7 +100,7 @@ The run cycle holds each pose for four frames. The wave uses AABB. The iris prev
 安装无需重新生成预览。仅维护者更新原画时才需要仓库外的约稿文件和 Pillow。The optional `source/preview.py` requires the original artwork outside this repository. It builds previews only. When changing the sheet, verify it, refresh the share snapshot and links, update the manifest hash, then rebuild the ZIP from the root.
 
 ```sh
-zip -X -FS lanshao-pet.zip README.md pet/pet.json pet/spritesheet.png preview/index.html preview/idle.gif preview/review.gif preview/jumping.gif
+zip -X -FS lanshao-pet.zip README.md pet/pet.json pet/spritesheet.png preview/index.html preview/idle.gif preview/review.gif preview/jumping.gif preview/stills/*.png
 ```
 
 <details>
