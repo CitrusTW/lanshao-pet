@@ -21,3 +21,11 @@
 !/source/deepseek/manifest.json
 !/source/deepseek/README.md
 !/lanshao-deepseek.zip
+!/source/harness/
+!/source/harness/*.js
+!/source/harness/*.swift
+!/source/harness/*.json
+!/source/harness/*.yml
+!/source/harness/*.command
+!/source/harness/README.md
+!/lanshao-harness-mac.zip

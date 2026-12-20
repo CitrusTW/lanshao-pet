@@ -1,0 +1,115 @@
+import AppKit
+
+let args = CommandLine.arguments
+guard args.count > 1, let atlas = NSImage(contentsOfFile: args[1])?.cgImage(forProposedRect:nil,context:nil,hints:nil),
+      atlas.width == 1536, atlas.height == 1872 else { fatalError("Expected 1536 × 1872 spritesheet.png") }
+let names = ["待机","右跑","左跑","挥手","写轮眼","出错","等待","工作","审阅"]
+let delay = [0.36,0.105,0.105,0.21,0.12,0.155,0.2,0.16,0.22]
+let frames = [6,8,8,4,5,8,6,6,6].enumerated().map { row, count in
+    (0..<count).map { col in
+        NSImage(cgImage:atlas.cropping(to:CGRect(x:col*192,y:row*208,width:192,height:208))!,
+                size:NSSize(width:192,height:208))
+    }
+}
+if args.contains("--check") { print(frames.map { $0.count }); exit(0) }
+
+final class Companion: NSImageView {
+    var base = 0, current = -1, index = 0
+    var timer: Timer?, restore: Timer?
+    var start = NSPoint.zero, origin = NSPoint.zero
+    var dragging = false
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+    func displayRow(_ row:Int) {
+        if current == row { return }
+        current = row
+        index = 0
+        timer?.invalidate()
+        tick()
+        let clock = Timer(timeInterval:delay[row],repeats:true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.tick() }
+        }
+        timer = clock
+        RunLoop.main.add(clock,forMode:.common)
+    }
+    func tick() {
+        image = frames[current][index]
+        index = (index+1) % frames[current].count
+    }
+    func receive(_ row:Int) {
+        if row == 5 { play(5); return }
+        base = row
+        if !dragging && restore == nil { displayRow(row) }
+    }
+    func play(_ row:Int) {
+        restore?.invalidate()
+        displayRow(row)
+        restore = Timer.scheduledTimer(withTimeInterval:2.4,repeats:false) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.restore = nil
+                if !self.dragging { self.displayRow(self.base) }
+            }
+        }
+    }
+    override func mouseDown(with event:NSEvent) {
+        start = NSEvent.mouseLocation
+        origin = window!.frame.origin
+    }
+    override func mouseDragged(with event:NSEvent) {
+        let p = NSEvent.mouseLocation
+        let dx = p.x-start.x, dy = p.y-start.y
+        if !dragging && hypot(dx,dy)<4 { return }
+        dragging = true
+        restore?.invalidate()
+        restore = nil
+        displayRow(event.deltaX < 0 ? 2 : 1)
+        guard let bounds = NSScreen.screens.first(where: { $0.frame.contains(p) })?.visibleFrame else { return }
+        window?.setFrameOrigin(NSPoint(x:max(bounds.minX,min(origin.x+dx,bounds.maxX-frame.width)),
+                                       y:max(bounds.minY,min(origin.y+dy,bounds.maxY-frame.height))))
+    }
+    override func mouseUp(with event:NSEvent) {
+        if dragging { dragging = false; displayRow(base) } else { play(3) }
+    }
+    @objc func preview(_ sender:NSMenuItem) { play(sender.tag) }
+    override func rightMouseDown(with event:NSEvent) {
+        let options = NSMenu()
+        for (i,title) in names.enumerated() {
+            let item = options.addItem(withTitle:title,action:#selector(preview(_:)),keyEquivalent:"")
+            item.tag = i
+            item.target = self
+        }
+        options.addItem(.separator())
+        let quit = options.addItem(withTitle:"退出岚少 · Quit pet",action:#selector(NSApplication.terminate(_:)),keyEquivalent:"")
+        quit.target = NSApp
+        NSMenu.popUpContextMenu(options,with:event,for:self)
+    }
+}
+
+let app = NSApplication.shared
+app.setActivationPolicy(.accessory)
+let screen = NSScreen.main!.visibleFrame
+let rect = NSRect(x:screen.maxX-168,y:screen.minY+64,width:144,height:156)
+let panel = NSPanel(contentRect:rect,styleMask:[.borderless,.nonactivatingPanel],backing:.buffered,defer:false)
+panel.isOpaque = false
+panel.backgroundColor = .clear
+panel.hasShadow = false
+panel.hidesOnDeactivate = false
+panel.level = .floating
+panel.collectionBehavior = [.canJoinAllSpaces,.fullScreenAuxiliary]
+let pet = Companion(frame:NSRect(origin:.zero,size:rect.size))
+pet.imageScaling = .scaleProportionallyUpOrDown
+panel.contentView = pet
+panel.orderFrontRegardless()
+pet.play(3)
+DispatchQueue.main.async {
+    if panel.isVisible { FileHandle.standardError.write(Data("[Lanshao] Desktop pet ready\n".utf8)) }
+}
+if !args.contains("--preview") {
+    DispatchQueue.global().async {
+        while let line = readLine() {
+            if let n = Int(line), (0..<9).contains(n) { DispatchQueue.main.async { pet.receive(n) } }
+        }
+        DispatchQueue.main.async { NSApp.terminate(nil) }
+    }
+}
+app.run()

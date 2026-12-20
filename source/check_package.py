@@ -25,6 +25,13 @@ def check(root):
     for name in files:
         if not (root / name).is_file():
             raise FileNotFoundError(name)
+    if (root / "source/harness").is_dir():
+        with ZipFile(root / "lanshao-harness-mac.zip") as launcher:
+            for name in ("README.md", "Launch.command", "index.js", "Pet.swift", "package.json", "cordis.patch.yml"):
+                if launcher.read(name) != (root / "source/harness" / name).read_bytes():
+                    raise ValueError(f"Stale Harness file: {name}")
+            if launcher.read("spritesheet.png") != data:
+                raise ValueError("Harness and ChatGPT sprites differ")
     package = root / "lanshao-pet.zip"
     if package.exists() or (root / "source").is_dir():
         with ZipFile(package) as archive:
