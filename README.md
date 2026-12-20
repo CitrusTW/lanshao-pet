@@ -12,6 +12,24 @@ Thank you, @安徒活, for the adorable artwork!
 
 ![待机 Idle](idle.gif) ![审阅 Review](review.gif) ![写轮眼 Iris](jumping.gif)
 
+## 动作一览 · Animations
+
+岚少共有 **9 个动作，合计 57 帧**。下表按精灵图顺序排列，向左跑和向右跑各算一个动作。
+
+Lanshao has **9 animations across 57 frames**. The table follows the sprite sheet, with one animation for each running direction.
+
+| 动作 · Animation | PET 状态 · State | 帧数 · Frames | 动画细节 · Details |
+| --- | --- | ---: | --- |
+| 待机 · Idle | `idle` | 6 | 三个 Z 依次冒出 · Three Zs appear one by one |
+| 向右跑 · Run right | `running-right` | 8 | 每四帧换一步，小鸟随步伐起伏 · Birds bob with each four-frame stride |
+| 向左跑 · Run left | `running-left` | 8 | 向右跑的镜像 · Mirrored rightward run |
+| 挥手 · Wave | `waving` | 4 | 两个挥手姿势各停两帧 · Two wave poses held for two frames each |
+| 写轮眼 · Glowing iris | `jumping` | 5 | 人物静止，红光中的虹膜纹样旋转 · The iris pattern spins in a red glow while Lanshao stays still |
+| 出错 · Error | `failed` | 8 | 蓝鸟受惊，叹号依次弹出 · Exclamation marks pop up beside the startled blue bird |
+| 等待 · Loading | `waiting` | 6 | 手写 LOADING 下方的圆点循环增加 · Dots build up beneath the handwritten LOADING label |
+| 工作中 · Working | `running` | 6 | 屏幕旁的短线闪动 · Lines flash beside the screen |
+| 审阅中 · Reviewing | `review` | 6 | 蓝鸟轻跳，O.o 气泡弹出 · The blue bird hops and an O.o bubble pops up |
+
 ## 手动安装 · Manual installation
 
 1. 登录要使用岚少的 ChatGPT 账号，打开顶部领养链接。确认名称是「岚少」，选择领养。已有副本时可直接去宠物列表选择它。
