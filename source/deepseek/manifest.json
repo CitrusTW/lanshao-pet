@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "岚少 · Lanshao for DeepSeek",
+  "version": "1.0.0",
+  "description": "岚少和两只小鸟陪你在 DeepSeek 网页版聊天。非官方扩展。",
+  "content_scripts": [{
+    "matches": ["https://chat.deepseek.com/*"],
+    "js": ["pet.js"]
+  }],
+  "web_accessible_resources": [{
+    "resources": ["spritesheet.png"],
+    "matches": ["https://chat.deepseek.com/*"]
+  }]
+}

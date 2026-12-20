@@ -16,3 +16,8 @@
 
 !/preview/stills/
 !/preview/stills/*.png
+!/source/deepseek/
+!/source/deepseek/*.js
+!/source/deepseek/manifest.json
+!/source/deepseek/README.md
+!/lanshao-deepseek.zip
