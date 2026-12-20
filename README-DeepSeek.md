@@ -14,6 +14,15 @@ The same ZIP works on Windows and macOS. This unofficial launcher starts a local
 >
 > Follow the installation SOP in README-DeepSeek.md. Start Blue Raccoon, verify both Harness and the pet, and leave ChatGPT settings unchanged.
 
+## 看桌宠就知道任务进度 · Follow a task at a glance
+
+- **工作中持续敲键盘**。启动挥手还没结束就发任务, 浣熊会立刻开始工作。任务结束且没有其他活动时回到待机。
+- **工具调用看得见**。例如让助手读文件再跑测试, 调用工具时会切到 O.o 审阅, 返回后继续敲键盘。工具运行较久时, 写轮眼只闪一次, 随后循环普通审阅动画。
+- **等你回答时优先提醒**。同一服务里有多个会话时, 提问工具的 LOADING 优先于普通工具的审阅和其他会话的工作动画。回答后按剩余任务恢复。
+- **随时重播彩蛋**。右击选择“审阅”可从头播放, 再选一次也能重播。手动预览持续约 2.4 秒, 期间仍会记录最新任务状态。
+
+A task interrupts the launch wave immediately. Typing loops while the agent works. Tool calls switch to review, with one flash per review sequence. Across sessions, questions take priority over ordinary tools and typing. Select Review again to restart the Easter egg. Manual previews last about 2.4 seconds, then return to the latest task state.
+
 ## 动作一览 - 9 animations, 57 frames
 
 右击桌宠可以任选动作预览. 想看完整的旋转写轮眼, 直接选 "写轮眼". Right-click the pet to preview any animation. Choose "写轮眼" for the full spinning Sharingan.

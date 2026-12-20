@@ -22,7 +22,7 @@ class Companion : Window {
     readonly DispatcherTimer restore = new DispatcherTimer();
     int row = -1, step, task;
     Point anchor;
-    bool dragging;
+    bool dragging, greeting;
 
     Companion(string path) {
         var sheet = new BitmapImage(new Uri(Path.GetFullPath(path)));
@@ -47,7 +47,7 @@ class Companion : Window {
         Content = sprite;
         timer.Tick += delegate { Tick(); };
         restore.Interval = TimeSpan.FromMilliseconds(2400);
-        restore.Tick += delegate { restore.Stop(); if (!dragging) Display(task); };
+        restore.Tick += delegate { restore.Stop(); greeting = false; if (!dragging) Display(task); };
         ContextMenu = new ContextMenu();
         for (int i = 0; i < Labels.Length; i++) {
             int n = i;
@@ -68,6 +68,7 @@ class Companion : Window {
             Vector offset = e.GetPosition(this) - anchor;
             if (!dragging && offset.Length < 4) return;
             dragging = true;
+            greeting = false;
             restore.Stop();
             Display(offset.X < 0 ? 2 : 1);
             Left += offset.X;
@@ -97,7 +98,9 @@ class Companion : Window {
         step++;
         timer.Start();
     }
-    void Play(int n) {
+    void Play(int n, bool startup = false) {
+        greeting = startup;
+        row = -1; // Restart an explicit preview even on the same row.
         restore.Stop();
         Display(n);
         restore.Start();
@@ -105,6 +108,10 @@ class Companion : Window {
     void Receive(int n) {
         if (n == 5) { Play(n); return; }
         task = n;
+        if (greeting && n != 0) {
+            restore.Stop();
+            greeting = false;
+        }
         if (!dragging && !restore.IsEnabled) Display(task);
     }
     void ReadEvents() {
@@ -127,6 +134,22 @@ class Companion : Window {
                 Tick();
             }
         }
+        foreach (int state in new int[] {7, 8, 6}) {
+            Play(3, true);
+            Receive(0);
+            if (row != 3) throw new Exception("Idle interrupted greeting");
+            Receive(state);
+            if (row != state || restore.IsEnabled) throw new Exception("Greeting blocked task");
+            Receive(0);
+            if (row != 0) throw new Exception("Did not return to idle");
+        }
+        Play(8);
+        Receive(7);
+        if (row != 8 || task != 7) throw new Exception("Lost manual preview");
+        Tick();
+        Play(8);
+        if (step != 1) throw new Exception("Preview did not restart");
+        restore.Stop();
         timer.Stop();
         Console.WriteLine("57 frames, one Sharingan flash per review");
     }
@@ -139,7 +162,7 @@ class Companion : Window {
                 Console.Error.WriteLine("[Lanshao] Desktop pet ready");
                 if (args.Length == 1) new Thread(pet.ReadEvents) { IsBackground = true }.Start();
             };
-            pet.Play(3);
+            pet.Play(3, true);
             new Application().Run(pet);
             return 0;
         } catch (Exception e) {

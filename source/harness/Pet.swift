@@ -16,22 +16,11 @@ func animationFrame(row: Int, step: Int) -> (image: NSImage, duration: TimeInter
     if row == 8 && step == 5 { return (frames[4][2], 0.28) }
     return (frames[row][step % frames[row].count], delay[row])
 }
-if args.contains("--check") {
-    precondition(frames.map { $0.count }.reduce(0,+) == 57)
-    for step in 0..<18 {
-        let frame = animationFrame(row:8, step:step)
-        precondition(frame.image === (step == 5 ? frames[4][2] : frames[8][step % 6]))
-        precondition(frame.duration == (step == 5 ? 0.28 : 0.15))
-    }
-    print("57 frames, one Sharingan flash per review")
-    exit(0)
-}
-
 final class Companion: NSImageView {
     var base = 0, current = -1, index = 0
     var timer: Timer?, restore: Timer?
     var start = NSPoint.zero, origin = NSPoint.zero
-    var dragging = false
+    var dragging = false, greeting = false
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
     func displayRow(_ row:Int) {
         if current == row { return }
@@ -53,15 +42,23 @@ final class Companion: NSImageView {
     func receive(_ row:Int) {
         if row == 5 { play(5); return }
         base = row
+        if greeting && row != 0 {
+            restore?.invalidate()
+            restore = nil
+            greeting = false
+        }
         if !dragging && restore == nil { displayRow(row) }
     }
-    func play(_ row:Int) {
+    func play(_ row:Int, startup:Bool = false) {
+        greeting = startup
+        current = -1  // Explicit previews restart even when the row is unchanged.
         restore?.invalidate()
         displayRow(row)
         restore = Timer.scheduledTimer(withTimeInterval:2.4,repeats:false) { [weak self] _ in
             MainActor.assumeIsolated {
                 guard let self else { return }
                 self.restore = nil
+                self.greeting = false
                 if !self.dragging { self.displayRow(self.base) }
             }
         }
@@ -75,6 +72,7 @@ final class Companion: NSImageView {
         let dx = p.x-start.x, dy = p.y-start.y
         if !dragging && hypot(dx,dy)<4 { return }
         dragging = true
+        greeting = false
         restore?.invalidate()
         restore = nil
         displayRow(event.deltaX < 0 ? 2 : 1)
@@ -100,9 +98,39 @@ final class Companion: NSImageView {
     }
 }
 
+if args.contains("--check") {
+    precondition(frames.map { $0.count }.reduce(0,+) == 57)
+    for step in 0..<18 {
+        let frame = animationFrame(row:8, step:step)
+        precondition(frame.image === (step == 5 ? frames[4][2] : frames[8][step % 6]))
+        precondition(frame.duration == (step == 5 ? 0.28 : 0.15))
+    }
+    let probe = Companion(frame:.zero)
+    for row in [7, 8, 6] {
+        probe.play(3, startup:true)
+        probe.receive(0)
+        precondition(probe.current == 3)
+        probe.receive(row)
+        precondition(probe.current == row && probe.restore == nil)
+        probe.receive(0)
+        precondition(probe.current == 0)
+    }
+    probe.play(8)
+    probe.receive(7)
+    precondition(probe.current == 8 && probe.base == 7)
+    probe.tick()
+    probe.play(8)
+    precondition(probe.index == 1)
+    print("57 frames, one Sharingan flash per review")
+    exit(0)
+}
+
 let app = NSApplication.shared
 app.setActivationPolicy(.accessory)
-let screen = NSScreen.main!.visibleFrame
+guard let screen = NSScreen.main?.visibleFrame else {
+    FileHandle.standardError.write(Data("[Lanshao] No screen available. Start from a graphical desktop session.\n".utf8))
+    exit(1)
+}
 let rect = NSRect(x:screen.maxX-168,y:screen.minY+64,width:144,height:156)
 let panel = NSPanel(contentRect:rect,styleMask:[.borderless,.nonactivatingPanel],backing:.buffered,defer:false)
 panel.isOpaque = false
@@ -115,7 +143,7 @@ let pet = Companion(frame:NSRect(origin:.zero,size:rect.size))
 pet.imageScaling = .scaleProportionallyUpOrDown
 panel.contentView = pet
 panel.orderFrontRegardless()
-pet.play(3)
+pet.play(3, startup:true)
 DispatchQueue.main.async {
     if panel.isVisible { FileHandle.standardError.write(Data("[Lanshao] Desktop pet ready\n".utf8)) }
 }

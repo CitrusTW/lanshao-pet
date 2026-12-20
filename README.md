@@ -13,6 +13,14 @@ Thank you, @安徒活, for the adorable artwork!
 | **ChatGPT Pets** | [直接领养 - Adopt](https://chatgpt.com/s/sharepet_6b28201a68c881918c697b7bbc74a0f3) - [ChatGPT ZIP](https://github.com/CitrusTW/lanshao-pet/raw/main/lanshao-pet.zip) |
 | **DeepSeek Harness** | [下载启动器 - Launcher ZIP](https://github.com/CitrusTW/lanshao-pet/raw/main/lanshao-harness.zip) - [安装说明 - Guide](https://github.com/CitrusTW/lanshao-pet/blob/main/README-DeepSeek.md) |
 
+### 为什么选 DeepSeek Harness? · Why choose Harness?
+
+想一眼看出助手在做什么, 可以用 [Harness 版](README-DeepSeek.md). 发出任务后浣熊会持续敲键盘, 读取文件或运行测试时切换到 O.o 审阅, 提问等你回答时显示 LOADING. 新任务会立即打断启动挥手. 右击还能点播全部 9 个动作, 包括完整旋转的写轮眼.
+
+Harness follows live task events. The raccoon keeps typing while the agent works, switches to O.o during tool calls and shows LOADING while a question awaits your reply. Tasks interrupt the launch wave immediately. Right-click to replay any of the nine animations.
+
+两个版本可以同时使用. ChatGPT 版由客户端决定何时播放和播放多久. 下方的动作表仅适用于 ChatGPT. Both editions can run together. ChatGPT controls its own animation triggers and duration. The table below covers ChatGPT only.
+
 > **ChatGPT** - 请按下方 ChatGPT SOP 安装并启用蓝色浣熊, 已有相同版本就直接启用. Follow the ChatGPT SOP and reuse an identical copy.
 
 <p align="center">
