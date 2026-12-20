@@ -1,4 +1,4 @@
-# 岚少和小鸟们 · Lanshao & Friends
+# 蓝色浣熊和小鸟们 · Blue Raccoon & Friends
 
 感谢 @安徒活 老师的画超可爱!! 超会画这个蓝色浣熊和鸟宝!! ❤️
 
@@ -17,7 +17,7 @@ Thank you, @安徒活, for the adorable artwork!
 
 On macOS with Apple Command Line Tools and Node.js/npm, run `zsh Launch.command` in the extracted Launcher folder or `zsh source/harness/Launch.command` in a checkout. This unofficial launcher starts its own Harness Web process and floating pet. It does not attach to an existing desktop app. Press Control+C to stop it.
 
-> **ChatGPT** — 请按下方 ChatGPT SOP 安装并启用岚少，已有相同版本就直接启用。Follow the ChatGPT SOP and reuse an identical copy.
+> **ChatGPT** — 请按下方 ChatGPT SOP 安装并启用蓝色浣熊，已有相同版本就直接启用。Follow the ChatGPT SOP and reuse an identical copy.
 >
 > **DeepSeek Harness** — 请按 Harness 指南启动 Mac 桌宠，保留 ChatGPT 配置。Follow the Harness guide and leave ChatGPT settings intact.
 
@@ -31,9 +31,9 @@ On macOS with Apple Command Line Tools and Node.js/npm, run `zsh Launch.command`
 
 **ChatGPT**
 
-岚少共有 **9 个动作，合计 57 帧**。下表按精灵图顺序排列，向左跑和向右跑各算一个动作。
+蓝色浣熊共有 **9 个动作，合计 57 帧**。下表按精灵图顺序排列，向左跑和向右跑各算一个动作。
 
-Lanshao has **9 animations across 57 frames**. The table follows the sprite sheet, with one animation for each running direction.
+Blue Raccoon has **9 animations across 57 frames**. The table follows the sprite sheet, with one animation for each running direction.
 
 下表列出常见场景，实际动作由客户端决定。Thinking、Optimizing 或输出回复时仍可能显示待机。写轮眼沿用跳跃槽位，任务成功不一定触发。
 
@@ -45,7 +45,7 @@ Triggers describe typical client states. Thinking, Optimizing and streaming repl
 | <img src="preview/stills/running-right.png" width="84" alt="向右跑 · Run right"> | 向右跑 · Run right | `running-right` | 8 | 宠物向右移动时 · Moving right | 每四帧换一步，小鸟随步伐起伏 · Birds bob with each four-frame stride |
 | <img src="preview/stills/running-left.png" width="84" alt="向左跑 · Run left"> | 向左跑 · Run left | `running-left` | 8 | 宠物向左移动时 · Moving left | 向右跑的镜像 · Mirrored rightward run |
 | <img src="preview/stills/waving.png" width="84" alt="挥手 · Wave"> | 挥手 · Wave | `waving` | 4 | 客户端发起问候时 · Greeting interaction | 两个挥手姿势各停两帧 · Two wave poses held for two frames each |
-| <img src="preview/stills/jumping.png" width="84" alt="写轮眼 · Sharingan"> | 写轮眼 · Sharingan | `jumping` | 5 | 客户端触发跳跃时 · Jump event | 人物静止，红光中的虹膜纹样旋转 · The Sharingan pattern spins in a red glow while Lanshao stays still |
+| <img src="preview/stills/jumping.png" width="84" alt="写轮眼 · Sharingan"> | 写轮眼 · Sharingan | `jumping` | 5 | 客户端触发跳跃时 · Jump event | 人物静止，红光中的虹膜纹样旋转 · The Sharingan pattern spins in a red glow while Blue Raccoon stays still |
 | <img src="preview/stills/failed.png" width="84" alt="出错 · Error"> | 出错 · Error | `failed` | 8 | 任务被标记为失败时 · Task marked failed | 蓝鸟受惊，叹号依次弹出 · Exclamation marks pop up beside the startled blue bird |
 | <img src="preview/stills/waiting.png" width="84" alt="等待 · Loading"> | 等待 · Loading | `waiting` | 6 | 等待用户输入或批准时 · Awaiting input or approval | 手写 LOADING 下方的圆点循环增加 · Dots build up beneath the handwritten LOADING label |
 | <img src="preview/stills/running.png" width="84" alt="工作中 · Working"> | 工作中 · Working | `running` | 6 | 任务被标记为处理中时 · Task marked active | 屏幕旁的短线闪动 · Lines flash beside the screen |
@@ -53,12 +53,12 @@ Triggers describe typical client states. Thinking, Optimizing and streaming repl
 
 ## ChatGPT 手动安装 · Manual installation
 
-1. 登录要使用岚少的 ChatGPT 账号，打开顶部领养链接。确认名称是「岚少」，选择领养。若看到「你已拥有这个智能伙伴」，直接到宠物列表选择它。
-2. 在支持 Pets 的 ChatGPT 工作模式中打开宠物列表，选择岚少，确认当前宠物已切换。若领养后已经启用，无需再操作。
+1. 登录要使用蓝色浣熊的 ChatGPT 账号，打开顶部领养链接。确认预览是蓝色浣熊和小鸟后，选择领养。若看到「你已拥有这个智能伙伴」，直接到宠物列表选择它。
+2. 在支持 Pets 的 ChatGPT 工作模式中打开宠物列表，选择刚领养的蓝色浣熊，确认当前宠物已切换。若领养后已经启用，无需再操作。
 3. 想保留离线副本？下载顶部 ZIP 并解压。可将其中的 README.md、pet.json 和 spritesheet.png 一起交给能使用 Pets 的 GPT，再发送顶部指令。无需 PSD、Python 或原画。安装到账号需要联网。
 
-1. Sign in to the intended ChatGPT account, open **Adopt in ChatGPT** above, check the name **岚少**, and adopt a copy. If you already have one, open your pet collection instead.
-2. In a ChatGPT Work session with Pets available, select **岚少** in your collection and check that it is active. Skip this step if already active.
+1. Sign in to the intended ChatGPT account, open **Adopt in ChatGPT** above, look for the blue raccoon and birds in the preview, and adopt a copy. If you already have one, open your pet collection instead.
+2. In a ChatGPT Work session with Pets available, select the adopted Blue Raccoon in your collection and check that it is active. Skip this step if already active.
 3. To keep a local copy, download and extract the ZIP. Give a Pets-enabled GPT the extracted README.md, pet.json and spritesheet.png together, then send the prompt above. No source art, Python or build is needed. Account installation requires internet access.
 
 ### 从 Git 安装 · From Git
@@ -91,7 +91,7 @@ From the checkout, run `python3 source/check_package.py` to check file integrity
 **执行条件 · Scope** — 仅在用户请求安装时操作，使用当前账号。Only act on an installation request in the current account. The tool names below refer to the ChatGPT Pets connector. `pet.json` is this project’s manifest. Never run preview scripts for installation.
 
 1. **读取 / Inspect** — 仓库或解压包使用 `pet/pet.json`。单独上传时直接读取附件 `pet.json` 和 `spritesheet.png`。Use `pet/pet.json` in the checkout or extracted ZIP, or the two files by name for loose attachments. Check the original PNG against `sha256`. On mismatch stop and request a fresh checkout or ZIP. The packaged sheet is v1, 1536 × 1872, nine rows, 57 frames. Preserve the original bytes.
-2. **查重 / Resolve** — 用 `list_pets` 翻页至结束，查找自定义宠物「岚少」。Page through `list_pets` until the cursor is empty. For custom exact-name candidates, compare the sheet via `get_pet_download_link` when needed. Compare decoded RGBA pixels if file hashes differ because the service can re-encode PNGs. Keep temporary URLs private. Reuse a verified identical copy, preferring the active one. 同名但版本不同或无法确认时先询问。If identity is unclear or versions differ, ask before updating or adding a copy. Never overwrite by name alone.
+2. **查重 / Resolve** — 用 `list_pets` 翻页至结束，按 `pet.json` 的 `name` 字段查找蓝色浣熊。Page through `list_pets` until the cursor is empty. For custom pets matching the manifest’s `name` field, compare the sheet via `get_pet_download_link` when needed. Compare decoded RGBA pixels if file hashes differ because the service can re-encode PNGs. Keep temporary URLs private. Reuse a verified identical copy, preferring the active one. 同名但版本不同或无法确认时先询问。If identity is unclear or versions differ, ask before updating or adding a copy. Never overwrite by name alone.
 3. **领养 / Adopt** — 没有副本时，从 `share_url` 的 `/s/` 后提取完整的 `sharepet_…`，调用 `adopt(shared_pet_id=…)`。For a new install, adopt the shared snapshot using that opaque ID. Use the returned **owned** pet ID for selection. 领养结果不明确时先查重，不要直接转入文件导入。If the result is uncertain, re-list and resolve identity before retrying or using file import. Never select a share ID.
 4. **备用安装 / File fallback** — 领养不可用且当前工具允许导入现有 v1 图集时，先校验再上传。If adoption is unavailable and existing v1 imports are supported, call `validate_pet_spritesheet(file=…)` on the original PNG. Require a valid result and matching geometry and frame counts. Show the preview, then call `prepare_pet_upload(file=…)` and `create_pet(name=…, description=…, upload_session_id=…)` using manifest metadata and the returned upload session. Reuse that session on transient retries. Do not regenerate, convert or pad the art. If both routes are unavailable, stop and report the blocker.
 5. **启用及验证 / Activate and verify** — 用户要求启用时调用 `select_pet(pet_id=…)`，再用 `list_pets` 确认。已启用同一 ID 时跳过切换。When activation is requested, select the owned ID only if inactive and verify `active_pet_id` matches it. Report whether the copy was reused, adopted or imported and whether activation succeeded. If Pets tools are missing, provide the manual link and state that installation is unverified. 不要把下载完成当成安装成功。
