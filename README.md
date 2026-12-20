@@ -1,5 +1,9 @@
 # 岚少和小鸟 · Lanshao & Friends
 
+感谢 @安徒活 老师的画超可爱!! ❤️
+
+Thank you, @安徒活, for the adorable artwork!
+
 **[在 ChatGPT 领养 · Adopt in ChatGPT](https://chatgpt.com/s/sharepet_6b28201a68c881918c697b7bbc74a0f3)**　|　**[下载便携包 · Download ZIP](https://github.com/CitrusTW/lanshao-pet/raw/main/lanshao-pet.zip)**
 
 > **复制给 GPT**　请按 README 的 GPT SOP 安装并启用岚少。已有相同版本就直接启用，不要重复创建。
