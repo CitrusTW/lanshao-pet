@@ -37,9 +37,9 @@ On macOS with Apple Command Line Tools and Node.js/npm, run `zsh Launch.command`
 
 Blue Raccoon has **9 animations across 57 frames**. The table follows the sprite sheet, with one animation for each running direction.
 
-**审阅彩蛋** - ChatGPT 显示任务成功通知时可能播放 [O.o 和雷霆写轮眼](preview/review-chatgpt.gif). 前 4 帧是蓝鸟轻跳和 O.o 气泡 (约 0.60 秒), 后 2 帧是写轮眼 (约 0.43 秒). 当前 Mac 版默认连播 3 遍. 把鼠标放在宠物上只会[挥手](preview/hover.gif).
+**审阅彩蛋** - ChatGPT 显示任务成功通知时可能播放 [O.o 和雷霆写轮眼](preview/review-chatgpt.gif). 前 5 帧是蓝鸟轻跳和 O.o 气泡 (0.75 秒), 最后 1 帧写轮眼闪现 (0.28 秒, 不旋转). 当前 Mac 版默认连播 3 遍. 把鼠标放在宠物上只会[挥手](preview/hover.gif).
 
-**Review Easter egg** - A task completion notification can trigger [O.o and Sharingan](preview/review-chatgpt.gif). Four frames show the bird and bubble, then two show Sharingan. The Mac client normally plays this sequence three times. Hovering only triggers a wave.
+**Review Easter egg** - A task completion notification can trigger [O.o and Sharingan](preview/review-chatgpt.gif). The bird and O.o bubble appear for five frames (0.75 s), followed by a single static Sharingan flash (0.28 s). The Mac client normally plays this sequence three times. Hovering only triggers a wave.
 
 **首次唤醒问候**是指第一次启用这只宠物时, 它在桌面上弹出自我介绍的那一刻. 这时也会播放写轮眼.
 
@@ -57,7 +57,7 @@ Blue Raccoon has **9 animations across 57 frames**. The table follows the sprite
 | <img src="preview/stills/failed.png" width="84" alt="出错 - Error"> | 出错 - Error | `failed` | 8 | ChatGPT 提示任务失败时 - When ChatGPT reports a failed task | 蓝鸟受惊, 叹号依次弹出 - Exclamation marks pop up beside the startled blue bird |
 | <img src="preview/stills/waiting.png" width="84" alt="等待 - Loading"> | 等待 - Loading | `waiting` | 6 | ChatGPT 等你回答或确认操作时 - When ChatGPT needs your answer or approval | 手写 LOADING 下方的圆点循环增加 - Dots build up beneath the handwritten LOADING label |
 | <img src="preview/stills/running.png" width="84" alt="工作中 - Working"> | 工作中 - Working | `running` | 6 | ChatGPT 正在执行任务时 - While ChatGPT works on a task | 屏幕旁的短线闪动 - Lines flash beside the screen |
-| <img src="preview/stills/review.png" width="84" alt="审阅中 - Reviewing"> | 审阅中 - Reviewing | `review` | 6 | 收到任务成功通知时 - Task completion notification | 前 4 帧 O.o, 后 2 帧雷霆写轮眼 - O.o (4 frames), then Sharingan (2 frames) |
+| <img src="preview/stills/review.png" width="84" alt="审阅中 - Reviewing"> | 审阅中 - Reviewing | `review` | 6 | 收到任务成功通知时 - Task completion notification | 前 5 帧 O.o, 最后 1 帧雷霆写轮眼 - O.o (5 frames), then Sharingan (1 frame) |
 
 ## ChatGPT 手动安装 - Manual installation
 
