@@ -140,3 +140,26 @@ def paired_poses(animations):
     animations[5] = run
     animations[6] = [(ImageOps.mirror(p), delay) for p, delay in run]
     animations[8] = [(animations[n-1][0][0], 180) for n in (8, 8, 9, 9)]
+
+
+def iris_frames(photo):
+    """Rotate the supplied red texture behind the stationary eyelid and fringe."""
+    if photo.size != (652, 397):
+        raise ValueError('10 号图尺寸已改变，请重新定位虹膜')
+    box = (203, 116, 259, 172)
+    iris = photo.crop(box)
+    mask = Image.new('L', iris.size)
+    for y in range(56):
+        for x in range(56):
+            r, g, b = iris.getpixel((x, y))[:3]
+            radius = ((x-27.5)**2 + (y-27.5)**2)**0.5
+            opacity = min((27.5-radius)/1.5, (r-max(g,b)-14)/28)
+            mask.putpixel((x,y), round(255*max(0,min(1,opacity))))
+    # The small part under the hair is hidden. Use the adjacent arm of
+    # the same threefold pattern there, so the hair never rotates with it.
+    texture = Image.composite(iris, iris.rotate(120, Image.Resampling.BICUBIC), mask)
+    for angle in range(0, 360, 12):
+        image = photo.copy()
+        if angle:
+            image.paste(texture.rotate(-angle, Image.Resampling.BICUBIC), box, mask)
+        yield image

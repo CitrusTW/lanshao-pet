@@ -10,13 +10,11 @@ ChatGPT Work 宠物的原画预览版。双击 [index.html](index.html) 可离�
 
 ![岚少的动作原画轮播](poses.gif)
 
-## 10 号 · 漩涡转场
+## 10 号 · 写轮眼
 
-选中任意普通动作，再点「10 · 漩涡转场」。当前帧旋转缩入中心，10 号图旋转展开后停住。点其他动作即可切回。暂停时直接显示原图。预览页也可接收本地事件 `window.dispatchEvent(new Event('jumping'))`。
+选择「10 · 写轮眼」即可循环预览。整张图固定，只有虹膜中的红色纹样顺时针旋转。预览使用 30 帧，PET 在 jumping 槽位用[五帧](jumping-row.png)循环显示三重对称纹样的一个周期。动作的触发和持续时间由客户端控制。原图为上一级目录的 `10.写轮眼.JPG`。
 
-![工作中和审阅进入漩涡转场](jumping.gif)
-
-占用 jumping 槽位（第 5 行），没有上下跳动。网页能读取上一帧，固定精灵图只能预先指定起始画面。[五帧转场](jumping-row.png)以待机为起点，最后三格透明。九行版已通过 Pets 精灵图结构校验。重新生成时保留上一级目录的 `10.写轮眼.JPG`。
+![虹膜旋转](jumping.gif)
 
 ## 约稿进度
 
@@ -29,13 +27,13 @@ ChatGPT Work 宠物的原画预览版。双击 [index.html](index.html) 可离�
 | 5 | 审阅 | review | 已收 |
 | 6、7 | 跑步 A、B | running-right / running-left | 已收 |
 | 8、9 | 打招呼 A、B | waving | 已收 |
-| 10 | 漩涡转场 | jumping | 已收 |
+| 10 | 写轮眼 | jumping | 已收 |
 
 ## 更新预览
 
 把编号成图放到仓库的上一级目录，例如 `6.跑步A.png`。6、7、9 号使用透明 PNG，8 号使用 PSD。同一编号优先读取透明 PNG，只有 PSD 时使用 macOS 的 sips 导出。请保留透明背景。1–4 号同时需要含装饰的 PSD 和无装饰的 PNG。等待动画的蓝色手写 LOADING 取自上一级目录的 `整体草稿.jpeg`（3720 × 3508）。六个手写圆点和 O.o 气泡取自 AI 生成的 `waiting.png`，气泡仅在[审阅](review.gif)时随蓝鸟跳起弹出。motion.py 中的裁切坐标对应当前 1181 × 1181 的画布，换稿后需复核。查看已生成的预览无需安装依赖。
 
-使用装有 Pillow 的 Python 3 在仓库内运行 `python3 preview.py`，会重新生成 index.html、poses.gif 和待机、等待、出错、审阅和漩涡转场的独立 GIF。页面样式和交互请修改 template.html。原始分层文件、草稿和总览不随仓库分发。
+使用装有 Pillow 的 Python 3 在仓库内运行 `python3 preview.py`，会重新生成 index.html、poses.gif 和待机、等待、出错、审阅和写轮眼的独立 GIF。页面样式和交互请修改 template.html。原始分层文件、草稿和总览不随仓库分发。
 
 ## 试装版
 
