@@ -11,27 +11,19 @@ Thank you, @安徒活, for the adorable artwork!
 | 平台 - Platform | 安装入口 - Get started |
 | --- | --- |
 | **ChatGPT Pets** | [直接领养 - Adopt](https://chatgpt.com/s/sharepet_6b28201a68c881918c697b7bbc74a0f3) - [ChatGPT ZIP](https://github.com/CitrusTW/lanshao-pet/raw/main/lanshao-pet.zip) |
-| **DeepSeek Harness - Mac** | [下载启动器 - Launcher ZIP](https://github.com/CitrusTW/lanshao-pet/raw/main/lanshao-harness-mac.zip) - [安装说明 - Guide](https://github.com/CitrusTW/lanshao-pet/blob/main/source/harness/README.md) |
-
-**DeepSeek Harness** - 解压到独立目录, 在该目录运行 `zsh Launch.command`. 已克隆仓库可直接运行 `zsh source/harness/Launch.command`. 需要 macOS, Apple 命令行开发工具和 Node.js/npm. 启动器会打开本机 Harness Web 和独立桌宠, 仅跟随本次会话所在的 Harness 进程. 它不会连接已经打开的 DeepSeek App. 按 Control+C 停止.
-
-On macOS with Apple Command Line Tools and Node.js/npm, run `zsh Launch.command` in the extracted Launcher folder or `zsh source/harness/Launch.command` in a checkout. This unofficial launcher starts its own Harness Web process and floating pet. It does not attach to an existing desktop app. Press Control+C to stop it.
+| **DeepSeek Harness - Mac** | [下载启动器 - Launcher ZIP](https://github.com/CitrusTW/lanshao-pet/raw/main/lanshao-harness-mac.zip) - [安装说明 - Guide](https://github.com/CitrusTW/lanshao-pet/blob/main/README-DeepSeek.md) |
 
 > **ChatGPT** - 请按下方 ChatGPT SOP 安装并启用蓝色浣熊, 已有相同版本就直接启用. Follow the ChatGPT SOP and reuse an identical copy.
->
-> **DeepSeek Harness** - 请按 Harness 指南启动 Mac 桌宠, 保留 ChatGPT 配置. Follow the Harness guide and leave ChatGPT settings intact.
 
 <p align="center">
   <img src="preview/jumping.gif" width="324" alt="写轮眼 - Sharingan">
 </p>
 
+> **本页主要介绍 ChatGPT 版.** 使用 DeepSeek Harness 的朋友请看 [README-DeepSeek.md](https://github.com/CitrusTW/lanshao-pet/blob/main/README-DeepSeek.md), 里面有 Mac 安装步骤, 动作一览和安装助手 SOP.
+>
+> **This page focuses on ChatGPT.** For Mac setup, controls and the installation SOP, see the [DeepSeek Harness guide](https://github.com/CitrusTW/lanshao-pet/blob/main/README-DeepSeek.md).
+
 ## 动作一览 - Animations
-
-**Harness** - 运行时工作, 工具调用时审阅, 提问工具触发等待, 报错时显示出错. 点击挥手, 拖动跑步, 右击菜单选择写轮眼. Harness maps running tasks, tool calls, user questions and errors to Working, Reviewing, Loading and Error. Click to wave, drag to run and right-click for Sharingan.
-
-**DeepSeek Chrome** - 单击挥手, 右击写轮眼, 左右拖动跑步. Click to wave, right-click for Sharingan and drag to run.
-
-**ChatGPT**
 
 蓝色浣熊共有 **9 个动作, 合计 57 帧**. 下表按精灵图顺序排列, 向左跑和向右跑各算一个动作.
 
@@ -138,7 +130,8 @@ The run cycle holds each pose for four frames. ChatGPT uses five wave frames on 
 
 ```sh
 zip -j -X -FS lanshao-deepseek.zip source/deepseek/manifest.json source/deepseek/pet.js source/deepseek/README.md source/harness/spritesheet.png
-zip -j -X -FS lanshao-harness-mac.zip source/harness/README.md source/harness/Pet.swift source/harness/index.js source/harness/package.json source/harness/cordis.patch.yml source/harness/Launch.command source/harness/spritesheet.png
+zip -j -X -FS lanshao-harness-mac.zip README-DeepSeek.md source/harness/README.md source/harness/Pet.swift source/harness/index.js source/harness/package.json source/harness/cordis.patch.yml source/harness/Launch.command source/harness/spritesheet.png
+zip -X lanshao-harness-mac.zip preview/stills/*.png
 zip -X -FS lanshao-pet.zip README.md pet/pet.json pet/spritesheet.png preview/index.html preview/idle.gif preview/review.gif preview/jumping.gif preview/hover.gif preview/review-chatgpt.gif preview/stills/*.png
 python3 source/check_package.py
 ```

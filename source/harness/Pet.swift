@@ -4,14 +4,28 @@ let args = CommandLine.arguments
 guard args.count > 1, let atlas = NSImage(contentsOfFile: args[1])?.cgImage(forProposedRect:nil,context:nil,hints:nil),
       atlas.width == 1536, atlas.height == 1872 else { fatalError("Expected 1536 × 1872 spritesheet.png") }
 let names = ["待机","右跑","左跑","挥手","写轮眼","出错","等待","工作","审阅"]
-let delay = [0.36,0.105,0.105,0.21,0.12,0.155,0.2,0.16,0.22]
+let delay = [0.36,0.105,0.105,0.21,0.12,0.155,0.2,0.16,0.15]
 let frames = [6,8,8,4,5,8,6,6,6].enumerated().map { row, count in
     (0..<count).map { col in
         NSImage(cgImage:atlas.cropping(to:CGRect(x:col*192,y:row*208,width:192,height:208))!,
                 size:NSSize(width:192,height:208))
     }
 }
-if args.contains("--check") { print(frames.map { $0.count }); exit(0) }
+// Flash once per review, then keep the regular bubble loop for long tools.
+func animationFrame(row: Int, step: Int) -> (image: NSImage, duration: TimeInterval) {
+    if row == 8 && step == 5 { return (frames[4][2], 0.28) }
+    return (frames[row][step % frames[row].count], delay[row])
+}
+if args.contains("--check") {
+    precondition(frames.map { $0.count }.reduce(0,+) == 57)
+    for step in 0..<18 {
+        let frame = animationFrame(row:8, step:step)
+        precondition(frame.image === (step == 5 ? frames[4][2] : frames[8][step % 6]))
+        precondition(frame.duration == (step == 5 ? 0.28 : 0.15))
+    }
+    print("57 frames, one Sharingan flash per review")
+    exit(0)
+}
 
 final class Companion: NSImageView {
     var base = 0, current = -1, index = 0
@@ -25,15 +39,16 @@ final class Companion: NSImageView {
         index = 0
         timer?.invalidate()
         tick()
-        let clock = Timer(timeInterval:delay[row],repeats:true) { [weak self] _ in
+    }
+    func tick() {
+        let frame = animationFrame(row:current,step:index)
+        image = frame.image
+        index += 1
+        let clock = Timer(timeInterval:frame.duration,repeats:false) { [weak self] _ in
             MainActor.assumeIsolated { self?.tick() }
         }
         timer = clock
         RunLoop.main.add(clock,forMode:.common)
-    }
-    func tick() {
-        image = frames[current][index]
-        index = (index+1) % frames[current].count
     }
     func receive(_ row:Int) {
         if row == 5 { play(5); return }
