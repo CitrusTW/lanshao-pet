@@ -1,6 +1,6 @@
 # 岚少和小鸟们 · Lanshao & Friends
 
-感谢 @安徒活 老师的画超可爱!! ❤️
+感谢 @安徒活 老师的画超可爱!! 超会画这个蓝色浣熊和鸟宝!! ❤️
 
 Thank you, @安徒活, for the adorable artwork!
 
