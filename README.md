@@ -38,7 +38,7 @@ Triggers describe typical client states. Thinking, Optimizing and streaming repl
 
 ## 手动安装 · Manual installation
 
-1. 登录要使用岚少的 ChatGPT 账号，打开顶部领养链接。确认名称是「岚少」，选择领养。已有副本时可直接去宠物列表选择它。
+1. 登录要使用岚少的 ChatGPT 账号，打开顶部领养链接。确认名称是「岚少」，选择领养。若看到「你已拥有这个智能伙伴」，直接到宠物列表选择它。
 2. 在支持 Pets 的 ChatGPT 工作模式中打开宠物列表，选择岚少，确认当前宠物已切换。若领养后已经启用，无需再操作。
 3. 想保留离线副本？下载顶部 ZIP 并解压。可将其中的 README.md、pet.json 和 spritesheet.png 一起交给能使用 Pets 的 GPT，再发送顶部指令。无需 PSD、Python 或原画。安装到账号需要联网。
 
@@ -65,15 +65,21 @@ git pull --ff-only
 
 Open the checkout in a GPT session with file access and send the prompt above. Use the files in `pet/` directly. Pulling updates local files only. Adopted snapshots do not auto-update.
 
+### 可选的本地检查 · Optional local check
+
+在仓库根目录运行 `python3 source/check_package.py` 可核对安装文件、领养链接和 ZIP 内容。仅检查本地文件，不会访问账号。安装时无需运行。
+
+From the checkout, run `python3 source/check_package.py` to check file integrity, link consistency and ZIP contents. To check an extracted ZIP or a folder with the three attachments, append its directory path. This optional check uses only the Python standard library and never connects to your account.
+
 ## GPT SOP
 
 **执行条件 · Scope** — 仅在用户请求安装时操作，使用当前账号。Only act on an installation request in the current account. The tool names below refer to the ChatGPT Pets connector. `pet.json` is this project’s manifest. Never run preview scripts for installation.
 
-1. **读取 / Inspect** — 读取 `pet/pet.json`，核对图集 SHA-256。Read `pet/pet.json` and hash the adjacent `spritesheet.png` against `sha256`. On mismatch stop and request a fresh checkout or ZIP. The packaged sheet is v1, 1536 × 1872, nine rows, 57 frames. Preserve the original bytes.
+1. **读取 / Inspect** — 仓库或解压包使用 `pet/pet.json`。单独上传时直接读取附件 `pet.json` 和 `spritesheet.png`。Use `pet/pet.json` in the checkout or extracted ZIP, or the two files by name for loose attachments. Check the original PNG against `sha256`. On mismatch stop and request a fresh checkout or ZIP. The packaged sheet is v1, 1536 × 1872, nine rows, 57 frames. Preserve the original bytes.
 2. **查重 / Resolve** — 用 `list_pets` 翻页至结束，查找自定义宠物「岚少」。Page through `list_pets` until the cursor is empty. For custom exact-name candidates, compare the sheet via `get_pet_download_link` when needed. Compare decoded RGBA pixels if file hashes differ because the service can re-encode PNGs. Keep temporary URLs private. Reuse a verified identical copy, preferring the active one. 同名但版本不同或无法确认时先询问。If identity is unclear or versions differ, ask before updating or adding a copy. Never overwrite by name alone.
-3. **领养 / Adopt** — 没有副本时，从 `share_url` 的 `/s/` 后提取完整的 `sharepet_…`，调用 `adopt(shared_pet_id=…)`。For a new install, adopt the shared snapshot using that opaque ID. Use the returned **owned** pet ID for selection. If the result is uncertain, re-list before retrying. Never select a share ID.
-4. **备用安装 / File fallback** — 领养不可用且当前工具允许导入现有 v1 图集时，先校验再上传。If adoption is unavailable and existing v1 imports are supported, call `validate_pet_spritesheet(file=…)` on the original PNG. Require a valid result and matching geometry and frame counts. Show the preview, then call `prepare_pet_upload(file=…)` and `create_pet(name=…, description=…, upload_session_id=…)` using manifest metadata and the returned upload session. Reuse that session on transient retries. Do not regenerate, convert or pad the art. If v1 import is unsupported, use the adoption link.
-5. **启用及验证 / Activate and verify** — 用户要求启用时调用 `select_pet(pet_id=…)`，再用 `list_pets` 确认。When activation is requested, select the owned ID and verify `active_pet_id` matches it. Report whether the copy was reused, adopted or imported and whether activation succeeded. If Pets tools are missing, provide the manual link and state that installation is unverified. 不要把下载完成当成安装成功。
+3. **领养 / Adopt** — 没有副本时，从 `share_url` 的 `/s/` 后提取完整的 `sharepet_…`，调用 `adopt(shared_pet_id=…)`。For a new install, adopt the shared snapshot using that opaque ID. Use the returned **owned** pet ID for selection. 领养结果不明确时先查重，不要直接转入文件导入。If the result is uncertain, re-list and resolve identity before retrying or using file import. Never select a share ID.
+4. **备用安装 / File fallback** — 领养不可用且当前工具允许导入现有 v1 图集时，先校验再上传。If adoption is unavailable and existing v1 imports are supported, call `validate_pet_spritesheet(file=…)` on the original PNG. Require a valid result and matching geometry and frame counts. Show the preview, then call `prepare_pet_upload(file=…)` and `create_pet(name=…, description=…, upload_session_id=…)` using manifest metadata and the returned upload session. Reuse that session on transient retries. Do not regenerate, convert or pad the art. If both routes are unavailable, stop and report the blocker.
+5. **启用及验证 / Activate and verify** — 用户要求启用时调用 `select_pet(pet_id=…)`，再用 `list_pets` 确认。已启用同一 ID 时跳过切换。When activation is requested, select the owned ID only if inactive and verify `active_pet_id` matches it. Report whether the copy was reused, adopted or imported and whether activation succeeded. If Pets tools are missing, provide the manual link and state that installation is unverified. 不要把下载完成当成安装成功。
 
 ## 排错 · Troubleshooting
 
