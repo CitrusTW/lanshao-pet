@@ -1,40 +1,79 @@
-# 岚少和小鸟
+# 岚少和小鸟 · Lanshao & Friends
 
-ChatGPT Work 宠物的原画预览版。双击 [index.html](index.html) 可离线查看，点击缩略图或按左右键切换。选择「实际尺寸」可在 192 × 208 的格子里查看角色和小鸟。选中动作后会单独循环，可暂停、继续或切换到自动轮播。
+**[在 ChatGPT 领养 · Adopt in ChatGPT](https://chatgpt.com/s/sharepet_6b28201a68c881918c697b7bbc74a0f3)**　|　**[下载便携包 · Download ZIP](https://github.com/CitrusTW/lanshao-pet/raw/main/lanshao-pet.zip)**
 
-| [待机](idle.gif) | [等待](loading.gif) | [出错](error.gif) |
-| --- | --- | --- |
-| ![睡眠气泡](idle.gif) | ![省略号循环](loading.gif) | ![蓝鸟受惊](error.gif) |
+> **复制给 GPT**　请按 README 的 GPT SOP 安装并启用岚少。已有相同版本就直接启用，不要重复创建。
+>
+> **Ask GPT**　Follow the README’s GPT SOP to install and activate Lanshao (岚少). Reuse an identical copy if present.
+
+![待机 Idle](idle.gif) ![审阅 Review](review.gif) ![写轮眼 Iris](jumping.gif)
+
+## 手动安装 · Manual installation
+
+1. 登录要使用岚少的 ChatGPT 账号，打开顶部领养链接。确认名称是「岚少」，选择领养。已有副本时可直接去宠物列表选择它。
+2. 在支持 Pets 的 ChatGPT 工作模式中打开宠物列表，选择岚少，确认当前宠物已切换。若领养后已经启用，无需再操作。
+3. 想保留离线副本？下载顶部 ZIP 并解压。可将其中的 README.md、pet.json 和 spritesheet.png 一起交给能使用 Pets 的 GPT，再发送顶部指令。无需 PSD、Python 或原画。安装到账号需要联网。
+
+1. Sign in to the intended ChatGPT account, open **Adopt in ChatGPT** above, check the name **岚少**, and adopt a copy. If you already have one, open your pet collection instead.
+2. In a ChatGPT Work session with Pets available, select **岚少** in your collection and check that it is active. Skip this step if already active.
+3. To keep a local copy, download and extract the ZIP. Give a Pets-enabled GPT the extracted README.md, pet.json and spritesheet.png together, then send the prompt above. No source art, Python or build is needed. Account installation requires internet access.
+
+### 从 Git 安装 · From Git
+
+首次获取 / First checkout
+
+```sh
+git clone https://github.com/CitrusTW/lanshao-pet.git
+cd lanshao-pet
+```
+
+已有仓库时，在仓库目录运行 / For an existing checkout, run in the repository
+
+```sh
+git pull --ff-only
+```
+
+让能读取此目录的 GPT 执行顶部指令。仓库根目录已有解压后的文件。Git 只更新本地文件，已领养的副本不会自动更新。
+
+Open the checkout in a GPT session with file access and send the prompt above. The package files are already at the root. Pulling updates local files only. Adopted snapshots do not auto-update.
+
+## GPT SOP
+
+**执行条件 · Scope** — 仅在用户请求安装时操作，使用当前账号。Only act on an installation request in the current account. The tool names below refer to the ChatGPT Pets connector. `pet.json` is this project’s manifest. Never run preview scripts for installation.
+
+1. **读取 / Inspect** — 读取同目录的 `pet.json`，核对图集 SHA-256。Read the manifest and hash the adjacent `spritesheet.png` against `sha256`. On mismatch stop and request a fresh checkout or ZIP. The packaged sheet is v1, 1536 × 1872, nine rows, 57 frames. Preserve the original bytes.
+2. **查重 / Resolve** — 用 `list_pets` 翻页至结束，查找自定义宠物「岚少」。Page through `list_pets` until the cursor is empty. For custom exact-name candidates, compare the sheet via `get_pet_download_link` when needed. Compare decoded RGBA pixels if file hashes differ because the service can re-encode PNGs. Keep temporary URLs private. Reuse a verified identical copy, preferring the active one. 同名但版本不同或无法确认时先询问。If identity is unclear or versions differ, ask before updating or adding a copy. Never overwrite by name alone.
+3. **领养 / Adopt** — 没有副本时，从 `share_url` 的 `/s/` 后提取完整的 `sharepet_…`，调用 `adopt(shared_pet_id=…)`。For a new install, adopt the shared snapshot using that opaque ID. Use the returned **owned** pet ID for selection. If the result is uncertain, re-list before retrying. Never select a share ID.
+4. **备用安装 / File fallback** — 领养不可用且当前工具允许导入现有 v1 图集时，先校验再上传。If adoption is unavailable and existing v1 imports are supported, call `validate_pet_spritesheet(file=…)` on the original PNG. Require a valid result and matching geometry and frame counts. Show the preview, then call `prepare_pet_upload(file=…)` and `create_pet(name=…, description=…, upload_session_id=…)` using manifest metadata and the returned upload session. Reuse that session on transient retries. Do not regenerate, convert or pad the art. If v1 import is unsupported, use the adoption link.
+5. **启用及验证 / Activate and verify** — 用户要求启用时调用 `select_pet(pet_id=…)`，再用 `list_pets` 确认。When activation is requested, select the owned ID and verify `active_pet_id` matches it. Report whether the copy was reused, adopted or imported and whether activation succeeded. If Pets tools are missing, provide the manual link and state that installation is unverified. 不要把下载完成当成安装成功。
+
+## 排错 · Troubleshooting
+
+- **看不到 Pets / No Pets controls** — 确认账号和工作区支持 Pets。Try a Pets-enabled account or workspace. A local file cannot enable the feature.
+- **链接失效 / Unavailable link** — 使用 ZIP 内原始 PNG 按第 4 步导入。If file import is also unavailable, ask the maintainer for a refreshed link.
+- **只看到 ZZZ / Seeing ZZZ** — 这是待机动作。The client controls when actions play. The jumping slot rotates the glowing iris while the character stays still.
+
+## 离线预览 · Offline preview
+
+打开 `index.html`，用左右键切换动作。Open `index.html` in a browser and use the arrow keys to switch animations. The gallery is self-contained. The ZIP includes the three sample GIFs above and the gallery. The download link points to the repository.
 
 人物保持原位。三个 Z 逐个出现，LOADING 下方的六个点循环增加，出错时叹号依次弹出。工作中使用屏幕旁的短线，审阅和打招呼由蓝鸟轻跳。跑步按 AAAA BBBB 播放，每个姿势停留四帧，蓝鸟和黄鸟随脚步交替升降，向左跑逐帧镜像。挥手按终稿 AABB 播放，8 号成图可在网页单独查看。
 
-![岚少的动作原画轮播](poses.gif)
+The run cycle holds each pose for four frames. The wave uses AABB. The iris preview uses 30 frames, while the installed animation uses five.
 
-## 10 号 · 写轮眼
+## 维护 · Maintenance
 
-选择「10 · 写轮眼」即可循环预览。虹膜中的红色纹样顺时针旋转，外围的红光向外渐淡，画面其余部分保持静止。预览使用 30 帧，PET 在 jumping 槽位用[五帧](jumping-row.png)循环显示三重对称纹样的一个周期。动作的触发和持续时间由客户端控制。原图为上一级目录的 `10.写轮眼.JPG`。
+安装无需重新生成预览。仅维护者更新原画时才需要仓库外的约稿文件和 Pillow。The optional `preview.py` requires the original artwork outside this repository. It builds previews only. When changing the sheet, verify it, refresh the share snapshot and links, update the manifest hash, then rebuild the ZIP from the root.
 
-![虹膜旋转](jumping.gif)
+```sh
+zip -X lanshao-pet.zip README.md pet.json spritesheet.png index.html idle.gif review.gif jumping.gif
+```
 
-## 约稿进度
-
-| 编号 | 原画 | 用途 | 进度 |
-| --- | --- | --- | --- |
-| 1 | 待机 | idle | 已收 |
-| 2 | 等待 | waiting | 已收 |
-| 3 | 出错 | failed | 已收 |
-| 4 | 工作中 | running | 已收 |
-| 5 | 审阅 | review | 已收 |
-| 6、7 | 跑步 A、B | running-right / running-left | 已收 |
-| 8、9 | 打招呼 A、B | waving | 已收 |
-| 10 | 写轮眼 | jumping | 已收 |
-
-## 更新预览
+<details>
+<summary>原画与预览生成说明 · Source artwork and preview build</summary>
 
 把编号成图放到仓库的上一级目录，例如 `6.跑步A.png`。6、7、9 号使用透明 PNG，8 号使用 PSD。同一编号优先读取透明 PNG，只有 PSD 时使用 macOS 的 sips 导出。请保留透明背景。1–4 号同时需要含装饰的 PSD 和无装饰的 PNG。等待动画的蓝色手写 LOADING 取自上一级目录的 `整体草稿.jpeg`（3720 × 3508）。六个手写圆点和 O.o 气泡取自 AI 生成的 `waiting.png`，气泡仅在[审阅](review.gif)时随蓝鸟跳起弹出。motion.py 中的裁切坐标对应当前 1181 × 1181 的画布，换稿后需复核。查看已生成的预览无需安装依赖。
 
 使用装有 Pillow 的 Python 3 在仓库内运行 `python3 preview.py`，会重新生成 index.html、poses.gif 和待机、等待、出错、审阅和写轮眼的独立 GIF。页面样式和交互请修改 template.html。原始分层文件、草稿和总览不随仓库分发。
 
-## 试装版
-
-九行版 v1 共 57 帧，包含 9 个动作，无鼠标视线跟随。v2 的 16 个视线方向单独占两行。仓库附带[当前试装版精灵图](spritesheet.png)和离线预览。拉取仓库不会自动安装到账号，暂未提供公开领养链接。
+</details>
