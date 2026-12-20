@@ -112,11 +112,13 @@ From the checkout, run `python3 source/check_package.py` to check file integrity
 
 ## 离线预览 - Offline preview
 
-原画预览单独展示 O.o 和写轮眼. 打开 `preview/index.html`, 用左右键切换动作. Open `preview/index.html` in a browser and use the arrow keys to switch animations. The gallery shows O.o and Sharingan separately. See the Review Easter egg above for the installed sequence. The ZIP includes the Idle, Review and Sharingan GIFs and the gallery. The download link points to the repository.
+- [顶部旋转写轮眼](preview/jumping.gif) - 30 帧完整旋转预览. The GIF at the top shows the full 30-frame Sharingan animation.
+- [ChatGPT 审阅彩蛋](preview/review-chatgpt.gif) - 先看 0.75 秒的 O.o, 再闪现 0.28 秒的写轮眼. The installed review animation ends with a single static flash after O.o.
+- [离线画廊](preview/index.html) - 下载后用浏览器打开, 按左右键分别查看 O.o 和写轮眼. Open the downloaded gallery in a browser and use the arrow keys to view each animation separately.
 
 人物保持原位. 三个 Z 逐个出现, LOADING 下方的六个点循环增加, 出错时叹号依次弹出. 工作中使用屏幕旁的短线, 审阅和打招呼由蓝鸟轻跳. 跑步按 AAAA BBBB 播放, 每个姿势停留四帧, 蓝鸟和黄鸟随脚步交替升降, 向左跑逐帧镜像. ChatGPT 悬停时按 AABBA 挥手, DeepSeek 按 AABB 播放, 8 号成图可在网页单独查看.
 
-The run cycle holds each pose for four frames. ChatGPT uses five wave frames on hover. The first greeting uses four Sharingan frames. DeepSeek retains four wave frames and five Sharingan frames. The offline Sharingan preview uses 30 frames.
+The run cycle holds each pose for four frames. ChatGPT uses five wave frames on hover. The first greeting uses four Sharingan frames. DeepSeek retains four wave frames and five Sharingan frames.
 
 ## 仓库目录 - Repository layout
 
