@@ -1,4 +1,4 @@
-# 岚少和小鸟 · Lanshao & Friends
+# 岚少和小鸟们 · Lanshao & Friends
 
 感谢 @安徒活 老师的画超可爱!! ❤️
 
