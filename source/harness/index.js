@@ -1,3 +1,4 @@
+import { windowsPet } from './windows.js'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
@@ -49,9 +50,15 @@ export function connect(ctx, show) {
 }
 
 export function apply(ctx) {
-  if (process.platform !== 'darwin') return
+  if (!['darwin','win32'].includes(process.platform)) return
   const sheet = here('spritesheet.png')
-  const proc = spawn('/usr/bin/swift', [here('Pet.swift'),sheet], {stdio:['pipe','ignore','inherit']})
+  let proc
+  try {
+    proc = process.platform === 'win32' ? windowsPet() : spawn('/usr/bin/swift', [here('Pet.swift'),sheet], {stdio:['pipe','ignore','inherit']})
+  } catch (error) {
+    console.warn('[Lanshao] Could not start desktop pet:', error.message)
+    return
+  }
   proc.on('error', err => console.warn('[Lanshao]',err.message))
   proc.stdin.on('error', () => {})
   connect(ctx, row => { if (proc.stdin.writable) proc.stdin.write(row+'\n') })

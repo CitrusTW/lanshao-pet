@@ -11,7 +11,7 @@ Thank you, @安徒活, for the adorable artwork!
 | 平台 - Platform | 安装入口 - Get started |
 | --- | --- |
 | **ChatGPT Pets** | [直接领养 - Adopt](https://chatgpt.com/s/sharepet_6b28201a68c881918c697b7bbc74a0f3) - [ChatGPT ZIP](https://github.com/CitrusTW/lanshao-pet/raw/main/lanshao-pet.zip) |
-| **DeepSeek Harness - Mac** | [下载启动器 - Launcher ZIP](https://github.com/CitrusTW/lanshao-pet/raw/main/lanshao-harness-mac.zip) - [安装说明 - Guide](https://github.com/CitrusTW/lanshao-pet/blob/main/README-DeepSeek.md) |
+| **DeepSeek Harness** | [下载启动器 - Launcher ZIP](https://github.com/CitrusTW/lanshao-pet/raw/main/lanshao-harness.zip) - [安装说明 - Guide](https://github.com/CitrusTW/lanshao-pet/blob/main/README-DeepSeek.md) |
 
 > **ChatGPT** - 请按下方 ChatGPT SOP 安装并启用蓝色浣熊, 已有相同版本就直接启用. Follow the ChatGPT SOP and reuse an identical copy.
 
@@ -19,9 +19,9 @@ Thank you, @安徒活, for the adorable artwork!
   <img src="preview/jumping.gif" width="324" alt="写轮眼 - Sharingan">
 </p>
 
-> **本页主要介绍 ChatGPT 版.** 使用 DeepSeek Harness 的朋友请看 [README-DeepSeek.md](https://github.com/CitrusTW/lanshao-pet/blob/main/README-DeepSeek.md), 里面有 Mac 安装步骤, 动作一览和安装助手 SOP.
+> **本页主要介绍 ChatGPT 版.** 使用 DeepSeek Harness 的朋友请看 [README-DeepSeek.md](https://github.com/CitrusTW/lanshao-pet/blob/main/README-DeepSeek.md), 里面有安装步骤, 动作一览和安装助手 SOP.
 >
-> **This page focuses on ChatGPT.** For Mac setup, controls and the installation SOP, see the [DeepSeek Harness guide](https://github.com/CitrusTW/lanshao-pet/blob/main/README-DeepSeek.md).
+> **This page focuses on ChatGPT.** For setup, controls and the installation SOP, see the [DeepSeek Harness guide](https://github.com/CitrusTW/lanshao-pet/blob/main/README-DeepSeek.md).
 
 ## 动作一览 - Animations
 
@@ -52,6 +52,10 @@ Blue Raccoon has **9 animations across 57 frames**. The table follows the sprite
 | <img src="preview/stills/review.png" width="84" alt="审阅中 - Reviewing"> | 审阅中 - Reviewing | `review` | 6 | 收到任务成功通知时 - Task completion notification | 前 5 帧 O.o, 最后 1 帧雷霆写轮眼 - O.o (5 frames), then Sharingan (1 frame) |
 
 ## ChatGPT 手动安装 - Manual installation
+
+Windows 和 macOS 使用同一份领养链接和安装包. 在支持 Pets 的桌面客户端中, 默认按 Windows+Alt+P 或 Mac 上的 Option+Space 显示桌宠控件. 若工作区未开放 Pets, 请先检查账号权限和客户端版本.
+
+Use the same adoption link and ZIP on both systems. To show the controls, press Windows+Alt+P on Windows or Option+Space on macOS. Availability depends on your account and workspace. [官方说明 - ChatGPT Pets](https://learn.chatgpt.com/docs/pets)
 
 1. 登录要使用蓝色浣熊的 ChatGPT 账号, 打开顶部领养链接. 确认预览是蓝色浣熊和小鸟后, 选择领养. 若看到"你已拥有这个智能伙伴", 直接到宠物列表选择它.
 2. 在支持 Pets 的 ChatGPT 工作模式中打开宠物列表, 选择刚领养的蓝色浣熊, 确认当前宠物已切换. 若领养后已经启用, 无需再操作.
@@ -130,8 +134,8 @@ The run cycle holds each pose for four frames. ChatGPT uses five wave frames on 
 
 ```sh
 zip -j -X -FS lanshao-deepseek.zip source/deepseek/manifest.json source/deepseek/pet.js source/deepseek/README.md source/harness/spritesheet.png
-zip -j -X -FS lanshao-harness-mac.zip README-DeepSeek.md source/harness/README.md source/harness/Pet.swift source/harness/index.js source/harness/package.json source/harness/cordis.patch.yml source/harness/Launch.command source/harness/spritesheet.png
-zip -X lanshao-harness-mac.zip preview/stills/*.png
+zip -j -X -FS lanshao-harness.zip README-DeepSeek.md source/harness/README.md source/harness/Pet.swift source/harness/Pet.cs source/harness/windows.js source/harness/index.js source/harness/package.json source/harness/cordis.patch.yml source/harness/local.patch.yml source/harness/Launch.command source/harness/Launch.cmd source/harness/spritesheet.png
+zip -X lanshao-harness.zip preview/stills/*.png
 zip -X -FS lanshao-pet.zip README.md pet/pet.json pet/spritesheet.png preview/index.html preview/idle.gif preview/review.gif preview/jumping.gif preview/hover.gif preview/review-chatgpt.gif preview/stills/*.png
 python3 source/check_package.py
 ```

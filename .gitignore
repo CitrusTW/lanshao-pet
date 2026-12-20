@@ -28,8 +28,14 @@
 !/source/harness/*.yml
 !/source/harness/*.command
 !/source/harness/README.md
-!/lanshao-harness-mac.zip
 
 !/source/harness/spritesheet.png
 
 !/README-DeepSeek.md
+!/source/harness/*.cmd
+!/source/harness/*.cs
+!/lanshao-harness.zip
+!/.github/
+!/.github/workflows/
+!/.github/workflows/harness.yml
+!/.gitattributes

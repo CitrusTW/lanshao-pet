@@ -1,12 +1,12 @@
-# 蓝色浣熊和小鸟们 - DeepSeek Harness for Mac
+# 蓝色浣熊和小鸟们 - DeepSeek Harness
 
-[下载 Mac 启动器 - Download ZIP](https://github.com/CitrusTW/lanshao-pet/raw/main/lanshao-harness-mac.zip) - [ChatGPT 版](https://github.com/CitrusTW/lanshao-pet#readme) - [反馈问题 - Issues](https://github.com/CitrusTW/lanshao-pet/issues)
+[下载统一安装包 - Download ZIP](https://github.com/CitrusTW/lanshao-pet/raw/main/lanshao-harness.zip) - [ChatGPT 版](https://github.com/CitrusTW/lanshao-pet#readme) - [反馈问题 - Issues](https://github.com/CitrusTW/lanshao-pet/issues)
 
 感谢 @安徒活 老师绘制的蓝色浣熊和小鸟! Artwork by @安徒活.
 
-这是非官方 macOS 桌宠启动器. 它会启动本机 DeepSeek Harness Web 和一个透明悬浮窗口. 只有通过本次启动器打开的 Harness 任务会驱动桌宠. 可以和 ChatGPT Pets 同时使用.
+这是适用于 Windows 和 macOS 的非官方桌宠启动器. 它会启动本机 DeepSeek Harness Web 和一个透明悬浮窗口. 只有通过本次启动器打开的 Harness 任务会驱动桌宠. 可以和 ChatGPT Pets 同时使用.
 
-This unofficial macOS launcher starts a local Harness Web session and a floating pet. It follows that Harness process only. It can run alongside ChatGPT Pets. For chat.deepseek.com, use the separate [Chrome extension](https://github.com/CitrusTW/lanshao-pet/blob/main/source/deepseek/README.md).
+The same ZIP works on Windows and macOS. This unofficial launcher starts a local Harness Web session and a floating pet. It follows that Harness process only. It can run alongside ChatGPT Pets. For chat.deepseek.com, use the separate [Chrome extension](https://github.com/CitrusTW/lanshao-pet/blob/main/source/deepseek/README.md).
 
 > **复制给安装助手 - Prompt**
 >
@@ -36,55 +36,53 @@ This unofficial macOS launcher starts a local Harness Web session and a floating
 
 ## 手动安装 - Manual setup
 
-准备一台 Mac 和 Apple 命令行开发工具. 在终端运行 `xcrun --find swift`. 如果找不到 Swift, 运行 `xcode-select --install` 并完成安装. 完整模式还需要可用的 `dsh` 或 [Node.js 和 npm](https://nodejs.org/). 只看桌宠预览无需模型账号.
+**只下载一份 ZIP.** 解压到本机独立文件夹, 保留全部文件. 根据系统双击对应的启动文件. 下载后不要直接在压缩包内运行.
 
-Use a Mac with Apple Command Line Tools. Check Swift with `xcrun --find swift`. Install the tools with `xcode-select --install` if needed. Full mode also requires a working dsh or Node.js with npm. Preview needs Swift alone.
+**One ZIP for both systems.** Extract the whole archive to a local folder before launching. Pick the file for your system.
 
-### 方式 A - ZIP
+| 系统 - System | 启动 - Start | 运行要求 - Requirements |
+| --- | --- | --- |
+| Windows 10/11 x64 | `Launch.cmd` | Windows 原生终端, .NET Framework 4.8 和 Node.js 24 LTS. Native Windows, outside WSL. |
+| macOS | `Launch.command` | Apple Command Line Tools. 终端运行 `xcode-select --install` 安装. |
 
-下载顶部 ZIP, 解压到单独的文件夹. 双击 `Launch.command`, 或在包含该文件的目录打开终端运行下面的命令. 不要单独移走启动文件.
+完整模式优先使用已安装的 `dsh`. 否则需要 [Node.js 和 npm](https://nodejs.org/), 首次启动时确认 npx 安装提示. Windows 使用系统的 .NET Framework 编译窗口程序, macOS 使用 Swift. 无需另外下载桌宠素材或配置 ChatGPT.
 
-Extract the ZIP into its own folder. Double-click `Launch.command` or run this from the extracted directory. Keep the files together.
+Full mode uses installed dsh or fetches the pinned CLI with npx. Windows compiles the included C# window locally with .NET Framework. macOS runs the Swift window. Both use the same animation files.
 
-```sh
-zsh Launch.command
-```
-
-### 方式 B - Git
-
-首次下载 / First checkout
+### 从 Git 获取 - From Git
 
 ```sh
 git clone https://github.com/CitrusTW/lanshao-pet.git
 cd lanshao-pet
-zsh source/harness/Launch.command
 ```
 
-已有仓库时, 先按 Control+C 停止旧会话, 再在仓库根目录运行 / Stop the previous session with Control+C, then update from the repository root.
+已有仓库时在根目录运行 `git pull --ff-only`. 然后进入 `source/harness`, 双击上表中的文件, 或使用下方命令. For an existing checkout, pull from the root, then open `source/harness`. The following commands work there or in the extracted ZIP.
 
-```sh
-git pull --ff-only
-zsh source/harness/Launch.command
-```
+| 操作 - Action | Windows PowerShell | macOS Terminal |
+| --- | --- | --- |
+| 启动 - Start | `.\Launch.cmd` | `zsh Launch.command` |
+| 仅预览 - Preview only | `.\Launch.cmd --preview` | `zsh Launch.command --preview` |
+| 自检 - Check | `.\Launch.cmd --check` | `zsh Launch.command --check` |
+| 换端口 - Alternate port | `.\Launch.cmd --port 3081` | `zsh Launch.command --port 3081` |
 
 ### 验证与退出 - Verify and stop
 
-1. 首次启动可能提示用 npx 下载 Node 和官方 Harness. 确认后等待 Swift 编译. The launcher prefers installed dsh and otherwise uses npx with Node 24.22.3 and Harness 0.3.0-rc.4.
+1. 首次启动可能提示用 npx 下载 Node 和官方 Harness. 确认后等待桌宠窗口启动. The launcher prefers installed dsh and otherwise uses npx with Node 24.22.3 and Harness 0.3.0-rc.4.
 2. 等待终端显示本机网页地址和 `Desktop pet ready`, 桌面右下角会出现挥手的浣熊. Wait for both the local web address and the pet ready message.
 3. 在新打开的 Harness 页面登录或配置模型. 可以请助手读取本项目的 README 来试试动作. Configure the model in the new page, then ask it to read this README. Model access and charges depend on your provider.
 4. 保持终端开启. 右击选择退出只关闭桌宠. 按 Control+C 结束这次启动的服务和桌宠. Keep Terminal open. Quit pet closes only the companion. Control+C stops the session.
 
 ## 安装助手 SOP - Agent installation procedure
 
-1. 确认用户选择 Harness 和 macOS. 找到仓库的 `source/harness/` 或解压目录, 进入包含 `Launch.command` 的目录. Locate the launcher directory and confirm `Pet.swift`, `index.js` and `spritesheet.png` are together. Leave ChatGPT Pets and existing profiles unchanged.
-2. 运行 `xcrun --find swift` 和 `command -v dsh || command -v npx`. Report missing prerequisites. For preview only, run `zsh Launch.command --preview` and stop there.
-3. 完整模式运行 `zsh Launch.command`. 如果端口被占用, 使用 `zsh Launch.command --port 3081`. Start the launcher in a persistent terminal. Never stop unrelated services. Keep model credentials and tokenized local links private.
-4. 分别确认网页服务和桌宠就绪. 仅看到预览不等于已连接 Harness. Verify both startup signals above. Report separately whether a real model task was tested. If sign-in is needed, let the user complete it in Harness.
+1. 确认用户选择 DeepSeek Harness, 自动识别当前操作系统. 找到 `source/harness` 或完整解压目录. Detect the OS, locate the launcher and leave ChatGPT Pets and other profiles unchanged.
+2. 先按上表执行自检. Windows 使用原生 PowerShell, 检查 `node -v` 和 .NET Framework. macOS 检查 `xcrun --find swift`. Run the matching check command. Verify dsh or npx for full mode. If the user requests only a preview, run the preview command and stop there.
+3. 在可保留的终端启动上表对应命令. 端口占用时选其他端口. Start in a persistent terminal. Never stop unrelated processes or share local access tokens.
+4. 确认本机网页和桌宠就绪提示, 分别报告是否测试过真实对话. Verify the local service and desktop ready message. Preview alone does not confirm integration. Let the user handle sign-in.
 
 ## 排错 - Troubleshooting
 
-- **只想看动画 / Preview only** - 在启动器目录运行 `zsh Launch.command --preview`, 右击选动作. Right-click to try each animation.
-- **有网页但没宠物 / No pet** - 检查终端里的 Swift 报错, 在启动器目录运行 `swift Pet.swift spritesheet.png --check`. This checks the sprite sheet and review timing without opening a window.
-- **宠物不跟随任务 / No response** - 确认使用本次启动的页面. 已打开的 DeepSeek App 和官网聊天不会驱动这个窗口. Only tasks in this launcher's Harness process drive the companion.
+- **窗口没出现 / No pet** - 在终端运行自检以查看错误. Run the check command above to verify all 57 frames and the review flash.
+- **Windows 无法启动 / Windows startup** - 确认使用 64 位 Windows 和 .NET Framework 4.8, 在解压目录里运行 `.\Launch.cmd --check`. If organizational policy blocks local compilation, contact your administrator.
+- **桌宠不跟随任务 / No response** - 只跟随本次启动的 Harness 服务, 请使用新打开的页面. Tasks in other desktop or browser sessions do not drive this pet.
 
-启动器只临时加载插件. 插件只把动作编号传给 Swift 窗口. The launcher uses a temporary patch and sends only animation numbers to the pet. [Harness 官方项目 - Upstream](https://github.com/deepseek-ai/deepseek-harness)
+启动器只临时加载插件. 插件只把动作编号传给桌宠窗口. The launcher uses a temporary patch and sends only animation numbers to the companion. [Harness 官方项目 - Upstream](https://github.com/deepseek-ai/deepseek-harness)

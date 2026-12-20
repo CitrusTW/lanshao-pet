@@ -1,7 +1,7 @@
-# 蓝色浣熊 - DeepSeek Harness for Mac
+# 蓝色浣熊 - DeepSeek Harness
 
-[动作一览和安装 SOP - Full guide](https://github.com/CitrusTW/lanshao-pet/blob/main/README-DeepSeek.md)
+[安装指南和动作一览 - Full guide](https://github.com/CitrusTW/lanshao-pet/blob/main/README-DeepSeek.md)
 
-ZIP 用户请打开同目录的 `README-DeepSeek.md`. 在本目录执行 `zsh Launch.command` 启动, 或执行 `zsh Launch.command --preview` 仅预览桌宠.
+解压后请看同目录的 `README-DeepSeek.md`. Windows 双击 `Launch.cmd`, macOS 双击 `Launch.command`. 请保留整个文件夹.
 
-Open README-DeepSeek.md in the extracted ZIP. Run `zsh Launch.command` here for Harness or add `--preview` for the pet alone.
+Keep the extracted folder together. Open `Launch.cmd` on Windows or `Launch.command` on macOS. See README-DeepSeek.md for setup and troubleshooting.

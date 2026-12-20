@@ -1,0 +1,3 @@
+- insert:
+    - id: lanshao
+      name: ./index.js

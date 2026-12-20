@@ -38,7 +38,7 @@ def check(root):
                     raise ValueError(f"Stale Chrome file: {name}")
             if browser.read("spritesheet.png") != (root / "source/harness/spritesheet.png").read_bytes():
                 raise ValueError("Stale Chrome sprite sheet")
-        with ZipFile(root / "lanshao-harness-mac.zip") as launcher:
+        with ZipFile(root / "lanshao-harness.zip") as launcher:
             guide = (root / "README-DeepSeek.md").read_text(encoding="utf-8")
             if "README-DeepSeek.md" not in readme or launcher.read("README-DeepSeek.md") != guide.encode():
                 raise ValueError("Missing or outdated DeepSeek guide")
@@ -48,7 +48,7 @@ def check(root):
             for name in pictures:
                 if launcher.read(name) != (root / name).read_bytes():
                     raise ValueError(f"Stale Harness preview: {name}")
-            for name in ("README.md", "Launch.command", "index.js", "Pet.swift", "package.json", "cordis.patch.yml"):
+            for name in ("README.md", "Launch.command", "Launch.cmd", "local.patch.yml", "windows.js", "Pet.cs", "index.js", "Pet.swift", "package.json", "cordis.patch.yml"):
                 if launcher.read(name) != (root / "source/harness" / name).read_bytes():
                     raise ValueError(f"Stale Harness file: {name}")
             if launcher.read("spritesheet.png") != (root / "source/harness/spritesheet.png").read_bytes():
