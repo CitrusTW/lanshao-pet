@@ -9,12 +9,15 @@ import tempfile
 from PIL import Image
 from motion import frames, paired_poses, iris_frames
 
-repo = Path(__file__).resolve().parent
+source = Path(__file__).resolve().parent
+artwork = source.parent.parent
+output = source.parent / 'preview'
+output.mkdir(exist_ok=True)
 names = ['待机', '等待', '出错', '工作中', '审阅', '向右跑', '向左跑', '招呼原画', '挥手', '写轮眼']
 
 
 def read(n, ext):
-    files = [f for f in repo.parent.glob(f'{n}*') if not f.name[len(str(n)):][:1].isdigit() and f.suffix.lower() == ext]
+    files = [f for f in artwork.glob(f'{n}*') if not f.name[len(str(n)):][:1].isdigit() and f.suffix.lower() == ext]
     if not files:
         return None
     if len(files) > 1:
@@ -73,12 +76,12 @@ for n, sequence in enumerate(animations, 1):
         delays.append(delay)
     if encoded and n in clips:
         clip = slides[-len(encoded):]
-        clip[0].save(repo / clips[n], save_all=True, append_images=clip[1:],
+        clip[0].save(output / clips[n], save_all=True, append_images=clip[1:],
                      duration=delays[-len(encoded):], loop=0)
     images.append(encoded or None)
 
 # Keep the photo stationary at the same size and position as the old final frame.
-photo_path, = repo.parent.glob('10.*.[jJ][pP][gG]')
+photo_path, = artwork.glob('10.*.[jJ][pP][gG]')
 photo = Image.open(photo_path).convert('RGBA')
 row = Image.new('RGBA', (1536, 208))
 encoded = []
@@ -102,13 +105,13 @@ for i, image in enumerate(iris_frames(photo)):
         cell.alpha_composite(image, ((384-image.width)//2, 392-image.height))
         row.alpha_composite(cell.resize((192, 208), Image.Resampling.LANCZOS), (192*(i//2), 0))
 images.append(encoded)
-eye_slides[0].save(repo / 'jumping.gif', save_all=True, append_images=eye_slides[1:], duration=70, loop=0)
+eye_slides[0].save(output / 'jumping.gif', save_all=True, append_images=eye_slides[1:], duration=70, loop=0)
 slides.extend(eye_slides)
 delays.extend([70]*len(eye_slides))
-row.save(repo / 'jumping-row.png')
+row.save(output / 'jumping-row.png')
 
-html = (repo / 'template.html').read_text(encoding='utf8')
+html = (source / 'template.html').read_text(encoding='utf8')
 html = html.replace('/*POSES*/', json.dumps(list(zip(names, images)), ensure_ascii=False))
-(repo / 'index.html').write_text(html, encoding='utf8')
-slides[0].save(repo / 'poses.gif', save_all=True, append_images=slides[1:], duration=delays, loop=0)
+(output / 'index.html').write_text(html, encoding='utf8')
+slides[0].save(output / 'poses.gif', save_all=True, append_images=slides[1:], duration=delays, loop=0)
 print('各动作帧数', list(map(len, animations)))

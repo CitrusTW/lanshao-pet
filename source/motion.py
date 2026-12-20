@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 def handwritten_loading(box, size):
     # The final PSD uses block lettering. Only the sketch contains the handwritten ink.
-    with Image.open(Path(__file__).resolve().parent.parent / '整体草稿.jpeg') as sketch:
+    with Image.open(Path(__file__).resolve().parents[2] / '整体草稿.jpeg') as sketch:
         if sketch.size != (3720, 3508):
             raise ValueError('整体草稿尺寸已变，请复核手写 LOADING 的位置')
         ink = sketch.crop(box).convert('RGBA')
