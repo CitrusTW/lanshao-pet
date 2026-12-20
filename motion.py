@@ -158,8 +158,16 @@ def iris_frames(photo):
     # The small part under the hair is hidden. Use the adjacent arm of
     # the same threefold pattern there, so the hair never rotates with it.
     texture = Image.composite(iris, iris.rotate(120, Image.Resampling.BICUBIC), mask)
+    # A fixed halo preserves the contrast of the rotating iris.
+    halo = Image.new('L', (180, 180))
+    ImageDraw.Draw(halo).ellipse((60, 60, 119, 119), fill=255)
+    inner = halo.filter(ImageFilter.GaussianBlur(7))
+    outer = halo.filter(ImageFilter.GaussianBlur(23))
+    light = Image.blend(inner, outer, 0.62).point(lambda v: min(255, round(v*1.55)))
+    light.paste(0, mask=halo.filter(ImageFilter.GaussianBlur(2)))
     for angle in range(0, 360, 12):
         image = photo.copy()
         if angle:
             image.paste(texture.rotate(-angle, Image.Resampling.BICUBIC), box, mask)
+        image.paste((255, 12, 9, 255), (141, 54, 321, 234), light)
         yield image
