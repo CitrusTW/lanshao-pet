@@ -1,67 +1,67 @@
-# 蓝色浣熊和小鸟们 · Blue Raccoon & Friends
+# 蓝色浣熊和小鸟们 - Blue Raccoon & Friends
 
 感谢 @安徒活 老师的画超可爱!! 超会画这个蓝色浣熊和鸟宝!! ❤️
 
 Thank you, @安徒活, for the adorable artwork!
 
-## 选择安装平台 · Choose your platform
+## 选择安装平台 - Choose your platform
 
-两个版本共用 9 个动作，可以单独安装，也可以一起使用。Both editions use the same nine animations and can run together.
+两个版本共用 9 个动作, 可以单独安装, 也可以一起使用. Both editions use the same nine animations and can run together.
 
-| 平台 · Platform | 安装入口 · Get started |
+| 平台 - Platform | 安装入口 - Get started |
 | --- | --- |
-| **ChatGPT Pets** | [直接领养 · Adopt](https://chatgpt.com/s/sharepet_6b28201a68c881918c697b7bbc74a0f3) · [ChatGPT ZIP](https://github.com/CitrusTW/lanshao-pet/raw/main/lanshao-pet.zip) |
-| **DeepSeek Harness · Mac** | [下载启动器 · Launcher ZIP](https://github.com/CitrusTW/lanshao-pet/raw/main/lanshao-harness-mac.zip) · [安装说明 · Guide](https://github.com/CitrusTW/lanshao-pet/blob/main/source/harness/README.md) |
+| **ChatGPT Pets** | [直接领养 - Adopt](https://chatgpt.com/s/sharepet_6b28201a68c881918c697b7bbc74a0f3) - [ChatGPT ZIP](https://github.com/CitrusTW/lanshao-pet/raw/main/lanshao-pet.zip) |
+| **DeepSeek Harness - Mac** | [下载启动器 - Launcher ZIP](https://github.com/CitrusTW/lanshao-pet/raw/main/lanshao-harness-mac.zip) - [安装说明 - Guide](https://github.com/CitrusTW/lanshao-pet/blob/main/source/harness/README.md) |
 
-**DeepSeek Harness** — 解压到独立目录，在该目录运行 `zsh Launch.command`。已克隆仓库可直接运行 `zsh source/harness/Launch.command`。需要 macOS、Apple 命令行开发工具和 Node.js/npm。启动器会打开本机 Harness Web 和独立桌宠，仅跟随本次会话所在的 Harness 进程。它不会连接已经打开的 DeepSeek App。按 Control+C 停止。
+**DeepSeek Harness** - 解压到独立目录, 在该目录运行 `zsh Launch.command`. 已克隆仓库可直接运行 `zsh source/harness/Launch.command`. 需要 macOS, Apple 命令行开发工具和 Node.js/npm. 启动器会打开本机 Harness Web 和独立桌宠, 仅跟随本次会话所在的 Harness 进程. 它不会连接已经打开的 DeepSeek App. 按 Control+C 停止.
 
 On macOS with Apple Command Line Tools and Node.js/npm, run `zsh Launch.command` in the extracted Launcher folder or `zsh source/harness/Launch.command` in a checkout. This unofficial launcher starts its own Harness Web process and floating pet. It does not attach to an existing desktop app. Press Control+C to stop it.
 
-> **ChatGPT** — 请按下方 ChatGPT SOP 安装并启用蓝色浣熊，已有相同版本就直接启用。Follow the ChatGPT SOP and reuse an identical copy.
+> **ChatGPT** - 请按下方 ChatGPT SOP 安装并启用蓝色浣熊, 已有相同版本就直接启用. Follow the ChatGPT SOP and reuse an identical copy.
 >
-> **DeepSeek Harness** — 请按 Harness 指南启动 Mac 桌宠，保留 ChatGPT 配置。Follow the Harness guide and leave ChatGPT settings intact.
+> **DeepSeek Harness** - 请按 Harness 指南启动 Mac 桌宠, 保留 ChatGPT 配置. Follow the Harness guide and leave ChatGPT settings intact.
 
 <p align="center">
-  <img src="preview/jumping.gif" width="324" alt="写轮眼 · Sharingan">
+  <img src="preview/jumping.gif" width="324" alt="写轮眼 - Sharingan">
 </p>
 
-## 动作一览 · Animations
+## 动作一览 - Animations
 
-**Harness** — 运行时工作，工具调用时审阅，提问工具触发等待，报错时显示出错。点击挥手、拖动跑步、右击菜单选择写轮眼。Harness maps running tasks, tool calls, user questions and errors to Working, Reviewing, Loading and Error. Click to wave, drag to run and right-click for Sharingan.
+**Harness** - 运行时工作, 工具调用时审阅, 提问工具触发等待, 报错时显示出错. 点击挥手, 拖动跑步, 右击菜单选择写轮眼. Harness maps running tasks, tool calls, user questions and errors to Working, Reviewing, Loading and Error. Click to wave, drag to run and right-click for Sharingan.
 
 **ChatGPT**
 
-蓝色浣熊共有 **9 个动作，合计 57 帧**。下表按精灵图顺序排列，向左跑和向右跑各算一个动作。
+蓝色浣熊共有 **9 个动作, 合计 57 帧**. 下表按精灵图顺序排列, 向左跑和向右跑各算一个动作.
 
 Blue Raccoon has **9 animations across 57 frames**. The table follows the sprite sheet, with one animation for each running direction.
 
-下表列出常见场景，实际动作由客户端决定。Thinking、Optimizing 或输出回复时仍可能显示待机。写轮眼沿用跳跃槽位，任务成功不一定触发。
+下表列出常见场景, 实际动作由客户端决定. Thinking, Optimizing 或输出回复时仍可能显示待机. 写轮眼沿用跳跃槽位, 任务成功不一定触发.
 
 Triggers describe typical client states. Thinking, Optimizing and streaming replies may still show Idle. The Sharingan uses the jump slot and is not guaranteed on task completion.
 
-| 预览 · Preview | 动作 · Animation | PET 状态 · State | 帧数 · Frames | 触发时机 · Trigger | 动画细节 · Details |
+| 预览 - Preview | 动作 - Animation | PET 状态 - State | 帧数 - Frames | 触发时机 - Trigger | 动画细节 - Details |
 | :---: | --- | --- | ---: | --- | --- |
-| <img src="preview/stills/idle.png" width="84" alt="待机 · Idle"> | 待机 · Idle | `idle` | 6 | 空闲或未切换到其他状态 · Idle or no other state selected | 三个 Z 依次冒出 · Three Zs appear one by one |
-| <img src="preview/stills/running-right.png" width="84" alt="向右跑 · Run right"> | 向右跑 · Run right | `running-right` | 8 | 宠物向右移动时 · Moving right | 每四帧换一步，小鸟随步伐起伏 · Birds bob with each four-frame stride |
-| <img src="preview/stills/running-left.png" width="84" alt="向左跑 · Run left"> | 向左跑 · Run left | `running-left` | 8 | 宠物向左移动时 · Moving left | 向右跑的镜像 · Mirrored rightward run |
-| <img src="preview/stills/waving.png" width="84" alt="挥手 · Wave"> | 挥手 · Wave | `waving` | 4 | 客户端发起问候时 · Greeting interaction | 两个挥手姿势各停两帧 · Two wave poses held for two frames each |
-| <img src="preview/stills/jumping.png" width="84" alt="写轮眼 · Sharingan"> | 写轮眼 · Sharingan | `jumping` | 5 | 客户端触发跳跃时 · Jump event | 人物静止，红光中的虹膜纹样旋转 · The Sharingan pattern spins in a red glow while Blue Raccoon stays still |
-| <img src="preview/stills/failed.png" width="84" alt="出错 · Error"> | 出错 · Error | `failed` | 8 | 任务被标记为失败时 · Task marked failed | 蓝鸟受惊，叹号依次弹出 · Exclamation marks pop up beside the startled blue bird |
-| <img src="preview/stills/waiting.png" width="84" alt="等待 · Loading"> | 等待 · Loading | `waiting` | 6 | 等待用户输入或批准时 · Awaiting input or approval | 手写 LOADING 下方的圆点循环增加 · Dots build up beneath the handwritten LOADING label |
-| <img src="preview/stills/running.png" width="84" alt="工作中 · Working"> | 工作中 · Working | `running` | 6 | 任务被标记为处理中时 · Task marked active | 屏幕旁的短线闪动 · Lines flash beside the screen |
-| <img src="preview/stills/review.png" width="84" alt="审阅中 · Reviewing"> | 审阅中 · Reviewing | `review` | 6 | 进入代码审阅状态时 · Code review active | 蓝鸟轻跳，O.o 气泡弹出 · The blue bird hops and an O.o bubble pops up |
+| <img src="preview/stills/idle.png" width="84" alt="待机 - Idle"> | 待机 - Idle | `idle` | 6 | 空闲或未切换到其他状态 - Idle or no other state selected | 三个 Z 依次冒出 - Three Zs appear one by one |
+| <img src="preview/stills/running-right.png" width="84" alt="向右跑 - Run right"> | 向右跑 - Run right | `running-right` | 8 | 宠物向右移动时 - Moving right | 每四帧换一步, 小鸟随步伐起伏 - Birds bob with each four-frame stride |
+| <img src="preview/stills/running-left.png" width="84" alt="向左跑 - Run left"> | 向左跑 - Run left | `running-left` | 8 | 宠物向左移动时 - Moving left | 向右跑的镜像 - Mirrored rightward run |
+| <img src="preview/stills/waving.png" width="84" alt="挥手 - Wave"> | 挥手 - Wave | `waving` | 4 | 客户端发起问候时 - Greeting interaction | 两个挥手姿势各停两帧 - Two wave poses held for two frames each |
+| <img src="preview/stills/jumping.png" width="84" alt="写轮眼 - Sharingan"> | 写轮眼 - Sharingan | `jumping` | 5 | 客户端触发跳跃时 - Jump event | 人物静止, 红光中的虹膜纹样旋转 - The Sharingan pattern spins in a red glow while Blue Raccoon stays still |
+| <img src="preview/stills/failed.png" width="84" alt="出错 - Error"> | 出错 - Error | `failed` | 8 | 任务被标记为失败时 - Task marked failed | 蓝鸟受惊, 叹号依次弹出 - Exclamation marks pop up beside the startled blue bird |
+| <img src="preview/stills/waiting.png" width="84" alt="等待 - Loading"> | 等待 - Loading | `waiting` | 6 | 等待用户输入或批准时 - Awaiting input or approval | 手写 LOADING 下方的圆点循环增加 - Dots build up beneath the handwritten LOADING label |
+| <img src="preview/stills/running.png" width="84" alt="工作中 - Working"> | 工作中 - Working | `running` | 6 | 任务被标记为处理中时 - Task marked active | 屏幕旁的短线闪动 - Lines flash beside the screen |
+| <img src="preview/stills/review.png" width="84" alt="审阅中 - Reviewing"> | 审阅中 - Reviewing | `review` | 6 | 进入代码审阅状态时 - Code review active | 蓝鸟轻跳, O.o 气泡弹出 - The blue bird hops and an O.o bubble pops up |
 
-## ChatGPT 手动安装 · Manual installation
+## ChatGPT 手动安装 - Manual installation
 
-1. 登录要使用蓝色浣熊的 ChatGPT 账号，打开顶部领养链接。确认预览是蓝色浣熊和小鸟后，选择领养。若看到「你已拥有这个智能伙伴」，直接到宠物列表选择它。
-2. 在支持 Pets 的 ChatGPT 工作模式中打开宠物列表，选择刚领养的蓝色浣熊，确认当前宠物已切换。若领养后已经启用，无需再操作。
-3. 想保留离线副本？下载顶部 ZIP 并解压。可将其中的 README.md、pet.json 和 spritesheet.png 一起交给能使用 Pets 的 GPT，再发送顶部指令。无需 PSD、Python 或原画。安装到账号需要联网。
+1. 登录要使用蓝色浣熊的 ChatGPT 账号, 打开顶部领养链接. 确认预览是蓝色浣熊和小鸟后, 选择领养. 若看到"你已拥有这个智能伙伴", 直接到宠物列表选择它.
+2. 在支持 Pets 的 ChatGPT 工作模式中打开宠物列表, 选择刚领养的蓝色浣熊, 确认当前宠物已切换. 若领养后已经启用, 无需再操作.
+3. 想保留离线副本? 下载顶部 ZIP 并解压. 可将其中的 README.md, pet.json 和 spritesheet.png 一起交给能使用 Pets 的 GPT, 再发送顶部指令. 无需 PSD, Python 或原画. 安装到账号需要联网.
 
 1. Sign in to the intended ChatGPT account, open **Adopt in ChatGPT** above, look for the blue raccoon and birds in the preview, and adopt a copy. If you already have one, open your pet collection instead.
 2. In a ChatGPT Work session with Pets available, select the adopted Blue Raccoon in your collection and check that it is active. Skip this step if already active.
 3. To keep a local copy, download and extract the ZIP. Give a Pets-enabled GPT the extracted README.md, pet.json and spritesheet.png together, then send the prompt above. No source art, Python or build is needed. Account installation requires internet access.
 
-### 从 Git 安装 · From Git
+### 从 Git 安装 - From Git
 
 首次获取 / First checkout
 
@@ -70,61 +70,61 @@ git clone https://github.com/CitrusTW/lanshao-pet.git
 cd lanshao-pet
 ```
 
-已有仓库时，在仓库目录运行 / For an existing checkout, run in the repository
+已有仓库时, 在仓库目录运行 / For an existing checkout, run in the repository
 
 ```sh
 git pull --ff-only
 ```
 
-让能读取此目录的 GPT 执行顶部 ChatGPT 指令。安装文件在 `pet/`，无需解压。Git 只更新本地文件，已领养的副本不会自动更新。
+让能读取此目录的 GPT 执行顶部 ChatGPT 指令. 安装文件在 `pet/`, 无需解压. Git 只更新本地文件, 已领养的副本不会自动更新.
 
 Open the checkout in a GPT session with file access and send the prompt above. Use the files in `pet/` directly. Pulling updates local files only. Adopted snapshots do not auto-update.
 
-### 可选的本地检查 · Optional local check
+### 可选的本地检查 - Optional local check
 
-在仓库根目录运行 `python3 source/check_package.py` 可核对安装文件、领养链接和 ZIP 内容。仅检查本地文件，不会访问账号。安装时无需运行。
+在仓库根目录运行 `python3 source/check_package.py` 可核对安装文件, 领养链接和 ZIP 内容. 仅检查本地文件, 不会访问账号. 安装时无需运行.
 
 From the checkout, run `python3 source/check_package.py` to check file integrity, link consistency and ZIP contents. To check an extracted ZIP or a folder with the three attachments, append its directory path. This optional check uses only the Python standard library and never connects to your account.
 
 ## ChatGPT SOP
 
-**执行条件 · Scope** — 仅在用户请求安装时操作，使用当前账号。Only act on an installation request in the current account. The tool names below refer to the ChatGPT Pets connector. `pet.json` is this project’s manifest. Never run preview scripts for installation.
+**执行条件 - Scope** - 仅在用户请求安装时操作, 使用当前账号. Only act on an installation request in the current account. The tool names below refer to the ChatGPT Pets connector. `pet.json` is this project's manifest. Never run preview scripts for installation.
 
-1. **读取 / Inspect** — 仓库或解压包使用 `pet/pet.json`。单独上传时直接读取附件 `pet.json` 和 `spritesheet.png`。Use `pet/pet.json` in the checkout or extracted ZIP, or the two files by name for loose attachments. Check the original PNG against `sha256`. On mismatch stop and request a fresh checkout or ZIP. The packaged sheet is v1, 1536 × 1872, nine rows, 57 frames. Preserve the original bytes.
-2. **查重 / Resolve** — 用 `list_pets` 翻页至结束，按 `pet.json` 的 `name` 字段查找蓝色浣熊。Page through `list_pets` until the cursor is empty. For custom pets matching the manifest’s `name` field, compare the sheet via `get_pet_download_link` when needed. Compare decoded RGBA pixels if file hashes differ because the service can re-encode PNGs. Keep temporary URLs private. Reuse a verified identical copy, preferring the active one. 同名但版本不同或无法确认时先询问。If identity is unclear or versions differ, ask before updating or adding a copy. Never overwrite by name alone.
-3. **领养 / Adopt** — 没有副本时，从 `share_url` 的 `/s/` 后提取完整的 `sharepet_…`，调用 `adopt(shared_pet_id=…)`。For a new install, adopt the shared snapshot using that opaque ID. Use the returned **owned** pet ID for selection. 领养结果不明确时先查重，不要直接转入文件导入。If the result is uncertain, re-list and resolve identity before retrying or using file import. Never select a share ID.
-4. **备用安装 / File fallback** — 领养不可用且当前工具允许导入现有 v1 图集时，先校验再上传。If adoption is unavailable and existing v1 imports are supported, call `validate_pet_spritesheet(file=…)` on the original PNG. Require a valid result and matching geometry and frame counts. Show the preview, then call `prepare_pet_upload(file=…)` and `create_pet(name=…, description=…, upload_session_id=…)` using manifest metadata and the returned upload session. Reuse that session on transient retries. Do not regenerate, convert or pad the art. If both routes are unavailable, stop and report the blocker.
-5. **启用及验证 / Activate and verify** — 用户要求启用时调用 `select_pet(pet_id=…)`，再用 `list_pets` 确认。已启用同一 ID 时跳过切换。When activation is requested, select the owned ID only if inactive and verify `active_pet_id` matches it. Report whether the copy was reused, adopted or imported and whether activation succeeded. If Pets tools are missing, provide the manual link and state that installation is unverified. 不要把下载完成当成安装成功。
+1. **读取 / Inspect** - 仓库或解压包使用 `pet/pet.json`. 单独上传时直接读取附件 `pet.json` 和 `spritesheet.png`. Use `pet/pet.json` in the checkout or extracted ZIP, or the two files by name for loose attachments. Check the original PNG against `sha256`. On mismatch stop and request a fresh checkout or ZIP. The packaged sheet is v1, 1536 × 1872, nine rows, 57 frames. Preserve the original bytes.
+2. **查重 / Resolve** - 用 `list_pets` 翻页至结束, 按 `pet.json` 的 `name` 字段查找蓝色浣熊. Page through `list_pets` until the cursor is empty. For custom pets matching the manifest's `name` field, compare the sheet via `get_pet_download_link` when needed. Compare decoded RGBA pixels if file hashes differ because the service can re-encode PNGs. Keep temporary URLs private. Reuse a verified identical copy, preferring the active one. 同名但版本不同或无法确认时先询问. If identity is unclear or versions differ, ask before updating or adding a copy. Never overwrite by name alone.
+3. **领养 / Adopt** - 没有副本时, 从 `share_url` 的 `/s/` 后提取完整的 `sharepet_...`, 调用 `adopt(shared_pet_id=...)`. For a new install, adopt the shared snapshot using that opaque ID. Use the returned **owned** pet ID for selection. 领养结果不明确时先查重, 不要直接转入文件导入. If the result is uncertain, re-list and resolve identity before retrying or using file import. Never select a share ID.
+4. **备用安装 / File fallback** - 领养不可用且当前工具允许导入现有 v1 图集时, 先校验再上传. If adoption is unavailable and existing v1 imports are supported, call `validate_pet_spritesheet(file=...)` on the original PNG. Require a valid result and matching geometry and frame counts. Show the preview, then call `prepare_pet_upload(file=...)` and `create_pet(name=..., description=..., upload_session_id=...)` using manifest metadata and the returned upload session. Reuse that session on transient retries. Do not regenerate, convert or pad the art. If both routes are unavailable, stop and report the blocker.
+5. **启用及验证 / Activate and verify** - 用户要求启用时调用 `select_pet(pet_id=...)`, 再用 `list_pets` 确认. 已启用同一 ID 时跳过切换. When activation is requested, select the owned ID only if inactive and verify `active_pet_id` matches it. Report whether the copy was reused, adopted or imported and whether activation succeeded. If Pets tools are missing, provide the manual link and state that installation is unverified. 不要把下载完成当成安装成功.
 
-## 排错 · Troubleshooting
+## 排错 - Troubleshooting
 
-- **看不到 Pets / No Pets controls** — 确认账号和工作区支持 Pets。Try a Pets-enabled account or workspace. A local file cannot enable the feature.
-- **链接失效 / Unavailable link** — 使用 ZIP 内原始 PNG 按第 4 步导入。If file import is also unavailable, ask the maintainer for a refreshed link.
-- **只看到 ZZZ / Seeing ZZZ** — 这是待机动作。The client controls when actions play. The jumping slot plays the Sharingan animation while the character stays still.
+- **看不到 Pets / No Pets controls** - 确认账号和工作区支持 Pets. Try a Pets-enabled account or workspace. A local file cannot enable the feature.
+- **链接失效 / Unavailable link** - 使用 ZIP 内原始 PNG 按第 4 步导入. If file import is also unavailable, ask the maintainer for a refreshed link.
+- **只看到 ZZZ / Seeing ZZZ** - 这是待机动作. The client controls when actions play. The jumping slot plays the Sharingan animation while the character stays still.
 
-## 离线预览 · Offline preview
+## 离线预览 - Offline preview
 
-打开 `preview/index.html`，用左右键切换动作。Open `preview/index.html` in a browser and use the arrow keys to switch animations. The gallery is self-contained. The ZIP includes the Idle, Review and Sharingan GIFs and the gallery. The download link points to the repository.
+打开 `preview/index.html`, 用左右键切换动作. Open `preview/index.html` in a browser and use the arrow keys to switch animations. The gallery is self-contained. The ZIP includes the Idle, Review and Sharingan GIFs and the gallery. The download link points to the repository.
 
-人物保持原位。三个 Z 逐个出现，LOADING 下方的六个点循环增加，出错时叹号依次弹出。工作中使用屏幕旁的短线，审阅和打招呼由蓝鸟轻跳。跑步按 AAAA BBBB 播放，每个姿势停留四帧，蓝鸟和黄鸟随脚步交替升降，向左跑逐帧镜像。挥手按终稿 AABB 播放，8 号成图可在网页单独查看。
+人物保持原位. 三个 Z 逐个出现, LOADING 下方的六个点循环增加, 出错时叹号依次弹出. 工作中使用屏幕旁的短线, 审阅和打招呼由蓝鸟轻跳. 跑步按 AAAA BBBB 播放, 每个姿势停留四帧, 蓝鸟和黄鸟随脚步交替升降, 向左跑逐帧镜像. 挥手按终稿 AABB 播放, 8 号成图可在网页单独查看.
 
 The run cycle holds each pose for four frames. The wave uses AABB. The Sharingan preview uses 30 frames, while the installed animation uses five.
 
-## 仓库目录 · Repository layout
+## 仓库目录 - Repository layout
 
 | 目录 / Folder | 内容 / Contents |
 | --- | --- |
-| `pet/` | 安装清单和精灵图 · Installation manifest and sprite sheet |
-| `preview/` | 离线网页、GIF 和写轮眼分帧图 · Offline gallery, GIFs and Sharingan frame strip |
-| `source/` | Python 脚本、网页模板及气泡素材 · Python scripts, HTML template and bubble artwork |
+| `pet/` | 安装清单和精灵图 - Installation manifest and sprite sheet |
+| `preview/` | 离线网页, GIF 和写轮眼分帧图 - Offline gallery, GIFs and Sharingan frame strip |
+| `source/` | Python 脚本, 网页模板及气泡素材 - Python scripts, HTML template and bubble artwork |
 
-### 另选 · DeepSeek 网站 / Browser alternative
+### 另选 - DeepSeek 网站 / Browser alternative
 
-仅使用 chat.deepseek.com 时，可选 [Chrome 扩展](https://github.com/CitrusTW/lanshao-pet/raw/main/lanshao-deepseek.zip)。[安装说明 · Browser guide](https://github.com/CitrusTW/lanshao-pet/blob/main/source/deepseek/README.md)。The browser extension is separate from Harness.
+仅使用 chat.deepseek.com 时, 可选 [Chrome 扩展](https://github.com/CitrusTW/lanshao-pet/raw/main/lanshao-deepseek.zip). [安装说明 - Browser guide](https://github.com/CitrusTW/lanshao-pet/blob/main/source/deepseek/README.md). The browser extension is separate from Harness.
 
-## 维护 · Maintenance
+## 维护 - Maintenance
 
-安装无需重新生成预览。仅维护者更新原画时才需要仓库外的约稿文件和 Pillow。The optional `source/preview.py` requires the original artwork outside this repository. It builds previews only. When changing the sheet, verify it, refresh the share snapshot and links, update the manifest hash, then rebuild the ZIP from the root.
+安装无需重新生成预览. 仅维护者更新原画时才需要仓库外的约稿文件和 Pillow. The optional `source/preview.py` requires the original artwork outside this repository. It builds previews only. When changing the sheet, verify it, refresh the share snapshot and links, update the manifest hash, then rebuild the ZIP from the root.
 
 ```sh
 zip -j -X -FS lanshao-harness-mac.zip source/harness/README.md source/harness/Pet.swift source/harness/index.js source/harness/package.json source/harness/cordis.patch.yml source/harness/Launch.command pet/spritesheet.png
@@ -132,10 +132,10 @@ zip -X -FS lanshao-pet.zip README.md pet/pet.json pet/spritesheet.png preview/in
 ```
 
 <details>
-<summary>原画与预览生成说明 · Source artwork and preview build</summary>
+<summary>原画与预览生成说明 - Source artwork and preview build</summary>
 
-把编号成图放到仓库的上一级目录，例如 `6.跑步A.png`。6、7、9 号使用透明 PNG，8 号使用 PSD。同一编号优先读取透明 PNG，只有 PSD 时使用 macOS 的 sips 导出。请保留透明背景。1–4 号同时需要含装饰的 PSD 和无装饰的 PNG。等待动画的蓝色手写 LOADING 取自上一级目录的 `整体草稿.jpeg`（3720 × 3508）。六个手写圆点和 O.o 气泡取自 AI 生成的 `source/waiting.png`，气泡仅在[审阅](preview/review.gif)时随蓝鸟跳起弹出。source/motion.py 中的裁切坐标对应当前 1181 × 1181 的画布，换稿后需复核。查看已生成的预览无需安装依赖。
+把编号成图放到仓库的上一级目录, 例如 `6.跑步A.png`. 6, 7, 9 号使用透明 PNG, 8 号使用 PSD. 同一编号优先读取透明 PNG, 只有 PSD 时使用 macOS 的 sips 导出. 请保留透明背景. 1-4 号同时需要含装饰的 PSD 和无装饰的 PNG. 等待动画的蓝色手写 LOADING 取自上一级目录的 `整体草稿.jpeg` (3720 × 3508). 六个手写圆点和 O.o 气泡取自 AI 生成的 `source/waiting.png`, 气泡仅在[审阅](preview/review.gif)时随蓝鸟跳起弹出. source/motion.py 中的裁切坐标对应当前 1181 × 1181 的画布, 换稿后需复核. 查看已生成的预览无需安装依赖.
 
-使用装有 Pillow 的 Python 3 在仓库内运行 `python3 source/preview.py`，会在 preview/ 下重新生成 index.html、poses.gif 和待机、等待、出错、审阅和写轮眼的独立 GIF。页面样式和交互请修改 source/template.html。原始分层文件、草稿和总览不随仓库分发。
+使用装有 Pillow 的 Python 3 在仓库内运行 `python3 source/preview.py`, 会在 preview/ 下重新生成 index.html, poses.gif 和待机, 等待, 出错, 审阅和写轮眼的独立 GIF. 页面样式和交互请修改 source/template.html. 原始分层文件, 草稿和总览不随仓库分发.
 
 </details>
