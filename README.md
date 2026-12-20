@@ -37,21 +37,27 @@ On macOS with Apple Command Line Tools and Node.js/npm, run `zsh Launch.command`
 
 Blue Raccoon has **9 animations across 57 frames**. The table follows the sprite sheet, with one animation for each running direction.
 
-下表列出常见场景, 实际动作由客户端决定. Thinking, Optimizing 或输出回复时仍可能显示待机. Mac 版鼠标移入时就会挥手, 无需按下. 再次演示请先移出再移入. 首次唤醒的问候通知会播放写轮眼.
+在 Mac 上, 把鼠标放到宠物上就能看到它挥手. 想再看一次, 把鼠标移开再放回去就行.
 
-Triggers describe typical client states. Thinking, Optimizing and streaming replies may still show Idle. On Mac, entering the pet with the pointer triggers the wave. Move away and back to replay it. The first-awake greeting uses Sharingan.
+**首次唤醒问候**是指第一次启用这只宠物时, 它在桌面上弹出自我介绍的那一刻. 这时会播放写轮眼. 之后即使它睡着了, 再把鼠标放上去也只会挥手.
+
+On Mac, hover over the pet to see it wave. Move the pointer away and back to replay it.
+
+**First greeting** means the introduction that pops up when you first enable this pet. That's when you'll see Sharingan. Hovering over the sleeping pet later triggers a wave.
+
+下表列出常见场景. ChatGPT 思考或输出回复时, 宠物有时仍会睡觉. These are typical examples. The pet may stay asleep while ChatGPT thinks or replies.
 
 | 预览 - Preview | 动作 - Animation | PET 状态 - State | 帧数 - Frames | 触发时机 - Trigger | 动画细节 - Details |
 | :---: | --- | --- | ---: | --- | --- |
-| <img src="preview/stills/idle.png" width="84" alt="待机 - Idle"> | 待机 - Idle | `idle` | 6 | 空闲或未切换到其他状态 - Idle or no other state selected | 三个 Z 依次冒出 - Three Zs appear one by one |
-| <img src="preview/stills/running-right.png" width="84" alt="向右跑 - Run right"> | 向右跑 - Run right | `running-right` | 8 | 宠物向右移动时 - Moving right | 每四帧换一步, 小鸟随步伐起伏 - Birds bob with each four-frame stride |
-| <img src="preview/stills/running-left.png" width="84" alt="向左跑 - Run left"> | 向左跑 - Run left | `running-left` | 8 | 宠物向左移动时 - Moving left | 向右跑的镜像 - Mirrored rightward run |
-| <img src="preview/stills/jumping.png" width="84" alt="写轮眼 - Sharingan"> | 写轮眼 - Sharingan | `waving` | 4 | 首次唤醒问候 - First-awake greeting | 人物静止, 红光中的虹膜纹样旋转 - The Sharingan pattern spins in a red glow while Blue Raccoon stays still |
-| <img src="preview/stills/waving.png" width="84" alt="挥手 - Wave"> | 挥手 - Wave | `jumping` | 5 | 鼠标移入 - Pointer enters | 挥手后回到起始姿势 - Wave and return to the starting pose |
-| <img src="preview/stills/failed.png" width="84" alt="出错 - Error"> | 出错 - Error | `failed` | 8 | 任务被标记为失败时 - Task marked failed | 蓝鸟受惊, 叹号依次弹出 - Exclamation marks pop up beside the startled blue bird |
-| <img src="preview/stills/waiting.png" width="84" alt="等待 - Loading"> | 等待 - Loading | `waiting` | 6 | 等待用户输入或批准时 - Awaiting input or approval | 手写 LOADING 下方的圆点循环增加 - Dots build up beneath the handwritten LOADING label |
-| <img src="preview/stills/running.png" width="84" alt="工作中 - Working"> | 工作中 - Working | `running` | 6 | 任务被标记为处理中时 - Task marked active | 屏幕旁的短线闪动 - Lines flash beside the screen |
-| <img src="preview/stills/review.png" width="84" alt="审阅中 - Reviewing"> | 审阅中 - Reviewing | `review` | 6 | 进入代码审阅状态时 - Code review active | 蓝鸟轻跳, O.o 气泡弹出 - The blue bird hops and an O.o bubble pops up |
+| <img src="preview/stills/idle.png" width="84" alt="待机 - Idle"> | 待机 - Idle | `idle` | 6 | 没有任务时 - Between tasks | 三个 Z 依次冒出 - Three Zs appear one by one |
+| <img src="preview/stills/running-right.png" width="84" alt="向右跑 - Run right"> | 向右跑 - Run right | `running-right` | 8 | 按住宠物往右拖 - Drag the pet right | 每四帧换一步, 小鸟随步伐起伏 - Birds bob with each four-frame stride |
+| <img src="preview/stills/running-left.png" width="84" alt="向左跑 - Run left"> | 向左跑 - Run left | `running-left` | 8 | 按住宠物往左拖 - Drag the pet left | 向右跑的镜像 - Mirrored rightward run |
+| <img src="preview/stills/jumping.png" width="84" alt="写轮眼 - Sharingan"> | 写轮眼 - Sharingan | `waving` | 4 | 首次唤醒问候, 即宠物第一次弹出自我介绍时 - When the pet first introduces itself | 人物静止, 红光中的虹膜纹样旋转 - The Sharingan pattern spins in a red glow while Blue Raccoon stays still |
+| <img src="preview/stills/waving.png" width="84" alt="挥手 - Wave"> | 挥手 - Wave | `jumping` | 5 | 把鼠标放到宠物上, 不用点击 - Hover over the pet without clicking | 挥手后回到起始姿势 - Wave and return to the starting pose |
+| <img src="preview/stills/failed.png" width="84" alt="出错 - Error"> | 出错 - Error | `failed` | 8 | ChatGPT 提示任务失败时 - When ChatGPT reports a failed task | 蓝鸟受惊, 叹号依次弹出 - Exclamation marks pop up beside the startled blue bird |
+| <img src="preview/stills/waiting.png" width="84" alt="等待 - Loading"> | 等待 - Loading | `waiting` | 6 | ChatGPT 等你回答或确认操作时 - When ChatGPT needs your answer or approval | 手写 LOADING 下方的圆点循环增加 - Dots build up beneath the handwritten LOADING label |
+| <img src="preview/stills/running.png" width="84" alt="工作中 - Working"> | 工作中 - Working | `running` | 6 | ChatGPT 正在执行任务时 - While ChatGPT works on a task | 屏幕旁的短线闪动 - Lines flash beside the screen |
+| <img src="preview/stills/review.png" width="84" alt="审阅中 - Reviewing"> | 审阅中 - Reviewing | `review` | 6 | 请 ChatGPT 审阅代码后, 它开始检查改动时 - When ChatGPT starts reviewing your code changes | 蓝鸟轻跳, O.o 气泡弹出 - The blue bird hops and an O.o bubble pops up |
 
 ## ChatGPT 手动安装 - Manual installation
 
