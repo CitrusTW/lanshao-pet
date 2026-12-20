@@ -37,13 +37,13 @@ On macOS with Apple Command Line Tools and Node.js/npm, run `zsh Launch.command`
 
 Blue Raccoon has **9 animations across 57 frames**. The table follows the sprite sheet, with one animation for each running direction.
 
-在 Mac 上, 把鼠标放到宠物上就能看到它挥手. 想再看一次, 把鼠标移开再放回去就行.
+**悬停彩蛋** - 在 Mac 上把鼠标放到宠物身上, 不用点击. 它会先挥手, 约 0.28 秒后闪出旋转的雷霆大写轮眼. 移开鼠标就结束, 再移回来可以重播. [查看动画](preview/hover.gif)
 
-**首次唤醒问候**是指第一次启用这只宠物时, 它在桌面上弹出自我介绍的那一刻. 这时会播放写轮眼. 之后即使它睡着了, 再把鼠标放上去也只会挥手.
+**首次唤醒问候**是指第一次启用这只宠物时, 它在桌面上弹出自我介绍的那一刻. 这时会播放写轮眼. 平时想看写轮眼, 直接悬停即可.
 
-On Mac, hover over the pet to see it wave. Move the pointer away and back to replay it.
+**Hover Easter egg** - On Mac, hover without clicking. The pet waves, then flashes a spinning Sharingan about 0.28 seconds later. Move away to end the effect and back to replay it.
 
-**First greeting** means the introduction that pops up when you first enable this pet. That's when you'll see Sharingan. Hovering over the sleeping pet later triggers a wave.
+**First greeting** means the introduction that pops up when you first enable this pet. That's when you'll see Sharingan.
 
 下表列出常见场景. ChatGPT 思考或输出回复时, 宠物有时仍会睡觉. These are typical examples. The pet may stay asleep while ChatGPT thinks or replies.
 
@@ -53,7 +53,7 @@ On Mac, hover over the pet to see it wave. Move the pointer away and back to rep
 | <img src="preview/stills/running-right.png" width="84" alt="向右跑 - Run right"> | 向右跑 - Run right | `running-right` | 8 | 按住宠物往右拖 - Drag the pet right | 每四帧换一步, 小鸟随步伐起伏 - Birds bob with each four-frame stride |
 | <img src="preview/stills/running-left.png" width="84" alt="向左跑 - Run left"> | 向左跑 - Run left | `running-left` | 8 | 按住宠物往左拖 - Drag the pet left | 向右跑的镜像 - Mirrored rightward run |
 | <img src="preview/stills/jumping.png" width="84" alt="写轮眼 - Sharingan"> | 写轮眼 - Sharingan | `waving` | 4 | 首次唤醒问候, 即宠物第一次弹出自我介绍时 - When the pet first introduces itself | 人物静止, 红光中的虹膜纹样旋转 - The Sharingan pattern spins in a red glow while Blue Raccoon stays still |
-| <img src="preview/stills/waving.png" width="84" alt="挥手 - Wave"> | 挥手 - Wave | `jumping` | 5 | 把鼠标放到宠物上, 不用点击 - Hover over the pet without clicking | 挥手后回到起始姿势 - Wave and return to the starting pose |
+| <img src="preview/stills/waving.png" width="84" alt="挥手 - Wave"> | 挥手 - Wave | `jumping` | 5 | 把鼠标放到宠物上, 不用点击 - Hover over the pet without clicking | 先挥手, 再闪出旋转写轮眼 - Wave, then flash a spinning Sharingan |
 | <img src="preview/stills/failed.png" width="84" alt="出错 - Error"> | 出错 - Error | `failed` | 8 | ChatGPT 提示任务失败时 - When ChatGPT reports a failed task | 蓝鸟受惊, 叹号依次弹出 - Exclamation marks pop up beside the startled blue bird |
 | <img src="preview/stills/waiting.png" width="84" alt="等待 - Loading"> | 等待 - Loading | `waiting` | 6 | ChatGPT 等你回答或确认操作时 - When ChatGPT needs your answer or approval | 手写 LOADING 下方的圆点循环增加 - Dots build up beneath the handwritten LOADING label |
 | <img src="preview/stills/running.png" width="84" alt="工作中 - Working"> | 工作中 - Working | `running` | 6 | ChatGPT 正在执行任务时 - While ChatGPT works on a task | 屏幕旁的短线闪动 - Lines flash beside the screen |
@@ -114,9 +114,9 @@ From the checkout, run `python3 source/check_package.py` to check file integrity
 
 打开 `preview/index.html`, 用左右键切换动作. Open `preview/index.html` in a browser and use the arrow keys to switch animations. The gallery is self-contained. The ZIP includes the Idle, Review and Sharingan GIFs and the gallery. The download link points to the repository.
 
-人物保持原位. 三个 Z 逐个出现, LOADING 下方的六个点循环增加, 出错时叹号依次弹出. 工作中使用屏幕旁的短线, 审阅和打招呼由蓝鸟轻跳. 跑步按 AAAA BBBB 播放, 每个姿势停留四帧, 蓝鸟和黄鸟随脚步交替升降, 向左跑逐帧镜像. ChatGPT 挥手按 AABBA 播放, DeepSeek 按 AABB 播放, 8 号成图可在网页单独查看.
+人物保持原位. 三个 Z 逐个出现, LOADING 下方的六个点循环增加, 出错时叹号依次弹出. 工作中使用屏幕旁的短线, 审阅和打招呼由蓝鸟轻跳. 跑步按 AAAA BBBB 播放, 每个姿势停留四帧, 蓝鸟和黄鸟随脚步交替升降, 向左跑逐帧镜像. ChatGPT 悬停时先播放 2 帧挥手和 3 帧写轮眼, DeepSeek 按 AABB 播放, 8 号成图可在网页单独查看.
 
-The run cycle holds each pose for four frames. ChatGPT uses five wave frames and four Sharingan frames. DeepSeek retains four wave frames and five Sharingan frames. The offline Sharingan preview uses 30 frames.
+The run cycle holds each pose for four frames. ChatGPT uses two wave frames and three Sharingan frames on hover. The first greeting uses four Sharingan frames. DeepSeek retains four wave frames and five Sharingan frames. The offline Sharingan preview uses 30 frames.
 
 ## 仓库目录 - Repository layout
 
@@ -137,7 +137,7 @@ The run cycle holds each pose for four frames. ChatGPT uses five wave frames and
 ```sh
 zip -j -X -FS lanshao-deepseek.zip source/deepseek/manifest.json source/deepseek/pet.js source/deepseek/README.md source/harness/spritesheet.png
 zip -j -X -FS lanshao-harness-mac.zip source/harness/README.md source/harness/Pet.swift source/harness/index.js source/harness/package.json source/harness/cordis.patch.yml source/harness/Launch.command source/harness/spritesheet.png
-zip -X -FS lanshao-pet.zip README.md pet/pet.json pet/spritesheet.png preview/index.html preview/idle.gif preview/review.gif preview/jumping.gif preview/stills/*.png
+zip -X -FS lanshao-pet.zip README.md pet/pet.json pet/spritesheet.png preview/index.html preview/idle.gif preview/review.gif preview/jumping.gif preview/hover.gif preview/stills/*.png
 python3 source/check_package.py
 ```
 
