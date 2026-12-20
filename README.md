@@ -10,7 +10,7 @@ Thank you, @安徒活, for the adorable artwork!
 >
 > **Ask GPT**　Follow the README’s GPT SOP to install and activate Lanshao (岚少). Reuse an identical copy if present.
 
-![待机 Idle](preview/idle.gif) ![审阅 Review](preview/review.gif) ![写轮眼 Iris](preview/jumping.gif)
+![写轮眼 · Sharingan](preview/jumping.gif)
 
 ## 动作一览 · Animations
 
@@ -20,7 +20,7 @@ Lanshao has **9 animations across 57 frames**. The table follows the sprite shee
 
 下表列出常见场景，实际动作由客户端决定。Thinking、Optimizing 或输出回复时仍可能显示待机。写轮眼沿用跳跃槽位，任务成功不一定触发。
 
-Triggers describe typical client states. Thinking, Optimizing and streaming replies may still show Idle. The iris uses the jump slot and is not guaranteed on task completion.
+Triggers describe typical client states. Thinking, Optimizing and streaming replies may still show Idle. The Sharingan uses the jump slot and is not guaranteed on task completion.
 
 | 预览 · Preview | 动作 · Animation | PET 状态 · State | 帧数 · Frames | 触发时机 · Trigger | 动画细节 · Details |
 | :---: | --- | --- | ---: | --- | --- |
@@ -28,7 +28,7 @@ Triggers describe typical client states. Thinking, Optimizing and streaming repl
 | <img src="preview/stills/running-right.png" width="84" alt="向右跑 · Run right"> | 向右跑 · Run right | `running-right` | 8 | 宠物向右移动时 · Moving right | 每四帧换一步，小鸟随步伐起伏 · Birds bob with each four-frame stride |
 | <img src="preview/stills/running-left.png" width="84" alt="向左跑 · Run left"> | 向左跑 · Run left | `running-left` | 8 | 宠物向左移动时 · Moving left | 向右跑的镜像 · Mirrored rightward run |
 | <img src="preview/stills/waving.png" width="84" alt="挥手 · Wave"> | 挥手 · Wave | `waving` | 4 | 客户端发起问候时 · Greeting interaction | 两个挥手姿势各停两帧 · Two wave poses held for two frames each |
-| <img src="preview/stills/jumping.png" width="84" alt="写轮眼 · Glowing iris"> | 写轮眼 · Glowing iris | `jumping` | 5 | 客户端触发跳跃时 · Jump event | 人物静止，红光中的虹膜纹样旋转 · The iris pattern spins in a red glow while Lanshao stays still |
+| <img src="preview/stills/jumping.png" width="84" alt="写轮眼 · Sharingan"> | 写轮眼 · Sharingan | `jumping` | 5 | 客户端触发跳跃时 · Jump event | 人物静止，红光中的虹膜纹样旋转 · The Sharingan pattern spins in a red glow while Lanshao stays still |
 | <img src="preview/stills/failed.png" width="84" alt="出错 · Error"> | 出错 · Error | `failed` | 8 | 任务被标记为失败时 · Task marked failed | 蓝鸟受惊，叹号依次弹出 · Exclamation marks pop up beside the startled blue bird |
 | <img src="preview/stills/waiting.png" width="84" alt="等待 · Loading"> | 等待 · Loading | `waiting` | 6 | 等待用户输入或批准时 · Awaiting input or approval | 手写 LOADING 下方的圆点循环增加 · Dots build up beneath the handwritten LOADING label |
 | <img src="preview/stills/running.png" width="84" alt="工作中 · Working"> | 工作中 · Working | `running` | 6 | 任务被标记为处理中时 · Task marked active | 屏幕旁的短线闪动 · Lines flash beside the screen |
@@ -77,22 +77,22 @@ Open the checkout in a GPT session with file access and send the prompt above. U
 
 - **看不到 Pets / No Pets controls** — 确认账号和工作区支持 Pets。Try a Pets-enabled account or workspace. A local file cannot enable the feature.
 - **链接失效 / Unavailable link** — 使用 ZIP 内原始 PNG 按第 4 步导入。If file import is also unavailable, ask the maintainer for a refreshed link.
-- **只看到 ZZZ / Seeing ZZZ** — 这是待机动作。The client controls when actions play. The jumping slot rotates the glowing iris while the character stays still.
+- **只看到 ZZZ / Seeing ZZZ** — 这是待机动作。The client controls when actions play. The jumping slot plays the Sharingan animation while the character stays still.
 
 ## 离线预览 · Offline preview
 
-打开 `preview/index.html`，用左右键切换动作。Open `preview/index.html` in a browser and use the arrow keys to switch animations. The gallery is self-contained. The ZIP includes the three sample GIFs above and the gallery. The download link points to the repository.
+打开 `preview/index.html`，用左右键切换动作。Open `preview/index.html` in a browser and use the arrow keys to switch animations. The gallery is self-contained. The ZIP includes the Idle, Review and Sharingan GIFs and the gallery. The download link points to the repository.
 
 人物保持原位。三个 Z 逐个出现，LOADING 下方的六个点循环增加，出错时叹号依次弹出。工作中使用屏幕旁的短线，审阅和打招呼由蓝鸟轻跳。跑步按 AAAA BBBB 播放，每个姿势停留四帧，蓝鸟和黄鸟随脚步交替升降，向左跑逐帧镜像。挥手按终稿 AABB 播放，8 号成图可在网页单独查看。
 
-The run cycle holds each pose for four frames. The wave uses AABB. The iris preview uses 30 frames, while the installed animation uses five.
+The run cycle holds each pose for four frames. The wave uses AABB. The Sharingan preview uses 30 frames, while the installed animation uses five.
 
 ## 仓库目录 · Repository layout
 
 | 目录 / Folder | 内容 / Contents |
 | --- | --- |
 | `pet/` | 安装清单和精灵图 · Installation manifest and sprite sheet |
-| `preview/` | 离线网页、GIF 和写轮眼分帧图 · Offline gallery, GIFs and iris frame strip |
+| `preview/` | 离线网页、GIF 和写轮眼分帧图 · Offline gallery, GIFs and Sharingan frame strip |
 | `source/` | Python 脚本、网页模板及气泡素材 · Python scripts, HTML template and bubble artwork |
 
 ## 维护 · Maintenance
