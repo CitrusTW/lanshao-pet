@@ -1,4 +1,4 @@
-# 蓝色浣熊和小鸟们 - DeepSeek Harness
+# 岚色浣熊和小鸟们 - DeepSeek Harness
 
 [下载统一安装包 - Download ZIP](https://github.com/CitrusTW/lanshao-pet/raw/main/lanshao-harness.zip) - [ChatGPT 版](https://github.com/CitrusTW/lanshao-pet#readme) - [反馈问题 - Issues](https://github.com/CitrusTW/lanshao-pet/issues)
 
